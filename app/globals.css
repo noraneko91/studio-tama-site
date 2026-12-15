@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  /* 밝은 종이 같은 바탕 + 짙은 먹색 글자 */
-  --paper: #ffffff;
-  --ink: #141414;
-  --mute: #8a8a87;
-  --line: #e6e6e3;
-  --tint: #f2f2ef;
+  /* 따뜻한 미색 종이 바탕 + 짙은 브라운 글자 */
+  --paper: #faf7f2;
+  --ink: #2b2622;
+  --mute: #8e857a;
+  --line: #e7e0d5;
+  --tint: #efe9df;
 }
 
 @theme inline {
@@ -15,6 +15,8 @@
   --color-mute: var(--mute);
   --color-line: var(--line);
   --color-tint: var(--tint);
+  /* 사진·버튼의 둥근 모서리 (rounded-soft) */
+  --radius-soft: 14px;
   /* 글씨체: 한글·영어 모두 Pretendard 하나로 통일 */
   --font-sans:
     "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,

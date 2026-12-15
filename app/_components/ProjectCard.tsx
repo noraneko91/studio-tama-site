@@ -15,7 +15,7 @@ export default function ProjectCard({
   return (
     <Link href={`/projects/${project.slug}`} className="group block">
       <ViewTransition name={`project-${project.slug}`} share="project-morph">
-        <div className="relative aspect-[3/4] overflow-hidden bg-tint">
+        <div className="relative aspect-[3/4] overflow-hidden rounded-soft bg-tint">
           <Image
             src={project.cover.src}
             alt={`${project.name} ${project.place}`}

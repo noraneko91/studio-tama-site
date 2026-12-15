@@ -160,7 +160,7 @@ function ProjectIndex({ list }: { list: Project[] }) {
 
       <div className="hidden lg:col-span-4 lg:block">
         <div className="sticky top-28">
-          <div className="relative aspect-[3/4] overflow-hidden bg-tint">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-soft bg-tint">
             {list.map((project) => (
               <Image
                 key={project.slug}

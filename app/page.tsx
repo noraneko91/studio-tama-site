@@ -43,28 +43,27 @@ export default function Home() {
       {/* 처음 들어올 때 나오는 인트로 */}
       <Intro />
 
-      {/* 첫 화면: 대표 프로젝트 사진 */}
-      <section className="rise grid gap-6 px-5 pb-8 pt-10 md:grid-cols-12 md:items-end md:gap-5 md:px-8 md:pb-12 md:pt-16">
-        <h1 className="text-[28px] font-medium leading-[1.3] tracking-[-0.02em] md:col-span-8 md:text-[48px]">
+      {/* 첫 화면: 왼쪽 소개 + 오른쪽 대표 사진 */}
+      <HeroSlides slides={slides}>
+        <h1 className="text-[28px] font-medium leading-[1.35] tracking-[-0.02em] md:text-[clamp(32px,3.2vw,48px)]">
           {intro.lines.map((line) => (
             <span key={line} className="block">
               {line}
             </span>
           ))}
         </h1>
-        <div className="flex flex-col gap-3 text-[15px] md:col-span-4 md:items-end md:text-right">
-          <p className="text-mute">{intro.en}</p>
-          <ul className="flex flex-wrap gap-x-3 gap-y-1 md:justify-end">
-            {services.map((service) => (
-              <li key={service.title}>({service.title})</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <div className="rise px-5 md:px-8">
-        <HeroSlides slides={slides} />
-      </div>
+        <p className="mt-5 text-[15px] text-mute">{intro.en}</p>
+        <ul className="mt-6 flex flex-wrap gap-2 text-[14px]">
+          {services.map((service) => (
+            <li
+              key={service.title}
+              className="rounded-full border border-line px-3 py-1"
+            >
+              {service.title}
+            </li>
+          ))}
+        </ul>
+      </HeroSlides>
 
       {/* 최근 프로젝트 */}
       <section className="px-5 pb-28 pt-20 md:px-8 md:pb-40 md:pt-28">

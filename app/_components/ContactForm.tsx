@@ -60,7 +60,7 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="mt-2 self-start border border-ink px-6 py-3 text-[15px] transition-colors hover:bg-ink hover:text-paper"
+        className="mt-2 self-start rounded-full border border-ink px-7 py-3 text-[15px] transition-colors hover:bg-ink hover:text-paper"
       >
         Send inquiry →
       </button>

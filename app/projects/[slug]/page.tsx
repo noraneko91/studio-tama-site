@@ -81,7 +81,7 @@ export default async function ProjectPage({ params }: Props) {
 
         <div className="md:col-span-7">
           <ViewTransition name={`project-${project.slug}`} share="project-morph">
-            <div className="relative aspect-[3/4] overflow-hidden bg-tint">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-soft bg-tint">
               <Image
                 src={project.cover.src}
                 alt={alt}

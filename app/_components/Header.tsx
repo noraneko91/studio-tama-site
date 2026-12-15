@@ -32,7 +32,7 @@ export default function Header() {
           {site.name}
         </Link>
 
-        <nav className="hidden items-center gap-9 text-[15px] md:flex">
+        <nav className="hidden items-center gap-9 text-[15px] md:mr-8 md:flex lg:mr-16">
           {menu.map((item) => {
             const active = isActive(item.href);
             return (

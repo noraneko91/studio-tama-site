@@ -26,7 +26,7 @@ export default function ProjectCard({
         </div>
       </ViewTransition>
 
-      <div className="mt-2.5 grid grid-cols-[1fr_auto] gap-x-2 text-[12px] leading-5 sm:mt-3 sm:grid-cols-[2.25rem_1fr_auto] sm:text-[13px]">
+      <div className="mt-2.5 grid grid-cols-[1fr_auto] gap-x-2 text-[13px] leading-5 sm:mt-3 sm:grid-cols-[2.25rem_1fr_auto] sm:text-[15px]">
         <span className="hidden tabular-nums text-mute sm:block">
           {String(number).padStart(2, "0")}
         </span>

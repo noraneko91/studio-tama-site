@@ -10,10 +10,10 @@ export default function NotFound() {
       <h1 className="mt-8 text-[24px] font-medium tracking-[-0.02em] md:text-[32px]">
         Page not found.
       </h1>
-      <p className="mt-3 text-[14px] text-mute">
+      <p className="mt-3 text-[16px] text-mute">
         찾으시는 페이지가 없거나 주소가 바뀌었어요.
       </p>
-      <Link href="/" className="mt-10 text-[13px] hover:text-mute">
+      <Link href="/" className="mt-10 text-[15px] hover:text-mute">
         ← Back to home
       </Link>
     </main>

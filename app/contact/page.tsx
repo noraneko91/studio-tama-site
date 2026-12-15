@@ -17,7 +17,7 @@ export default function ContactPage() {
       </h1>
 
       <div className="rise mt-16 grid gap-16 border-t border-line pt-8 [animation-delay:120ms] md:mt-24 md:grid-cols-12 md:gap-5">
-        <div className="flex flex-col gap-8 text-[14px] md:col-span-5">
+        <div className="flex flex-col gap-8 text-[16px] md:col-span-5">
           <div>
             <Label>E-mail</Label>
             <a
@@ -37,7 +37,7 @@ export default function ContactPage() {
             >
               {site.instagram.handle}
             </a>
-            <p className="mt-1 text-[13px] text-mute">DM으로도 문의하실 수 있어요.</p>
+            <p className="mt-1 text-[15px] text-mute">DM으로도 문의하실 수 있어요.</p>
           </div>
           <div>
             <Label>Studio</Label>
@@ -49,7 +49,7 @@ export default function ContactPage() {
 
         <div className="md:col-span-6 md:col-start-7">
           <Label>Project Inquiry</Label>
-          <p className="mb-8 mt-2 text-[14px] leading-7 text-mute">
+          <p className="mb-8 mt-2 text-[16px] leading-[1.85] text-mute">
             문의 내용을 남겨주시면 확인 후 연락드리겠습니다.
           </p>
           <ContactForm />

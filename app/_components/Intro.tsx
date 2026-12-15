@@ -71,7 +71,7 @@ export default function Intro() {
         <span className="intro-star inline-block px-[0.06em]">*</span>
         <span className="intro-right inline-block">)</span>
       </p>
-      <p className="intro-name mt-8 text-[13px] font-semibold tracking-[0.3em]">
+      <p className="intro-name mt-8 text-[15px] font-semibold tracking-[0.3em]">
         {site.name}
       </p>
     </div>

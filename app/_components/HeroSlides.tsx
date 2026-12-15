@@ -40,7 +40,7 @@ export default function HeroSlides({ slides }: { slides: Slide[] }) {
     >
       <Link
         href={slide.href}
-        className="relative block h-[68svh] overflow-hidden bg-tint md:h-[calc(100svh-8.5rem)]"
+        className="relative block h-[52svh] overflow-hidden bg-tint md:h-[60svh] md:max-h-[640px]"
       >
         {slides.map((item, i) => (
           <Image
@@ -57,7 +57,7 @@ export default function HeroSlides({ slides }: { slides: Slide[] }) {
         ))}
       </Link>
 
-      <div className="flex items-baseline justify-between gap-6 pt-3 text-[13px]">
+      <div className="flex items-baseline justify-between gap-6 pt-3 text-[15px]">
         <Link href={slide.href} className="min-w-0 truncate">
           <span className="font-medium">{slide.title}</span>
           <span className="ml-3 text-mute">{slide.meta}</span>

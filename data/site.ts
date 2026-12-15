@@ -10,6 +10,12 @@ export const site = {
   location: "Seoul, Korea",
 };
 
+// 메인 첫 화면 맨 위의 한 줄 소개예요. (줄바꿈은 lines 배열로 나눠요)
+export const intro = {
+  lines: ["공간과 비주얼로 브랜드를 짓는", "인테리어 디자인 스튜디오"],
+  en: "Interior & spatial branding studio based in Seoul",
+};
+
 // 스튜디오 소개 글이에요. (2026 Portfolio 2쪽)
 export const statement = {
   headline:

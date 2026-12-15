@@ -22,7 +22,7 @@ export default function AboutPage() {
           <h1 className="rise max-w-4xl text-[26px] font-medium leading-[1.4] tracking-[-0.02em] [animation-delay:80ms] md:text-[40px]">
             {statement.headline}
           </h1>
-          <div className="rise mt-12 grid gap-8 text-[14px] leading-7 [animation-delay:160ms] md:mt-16 md:grid-cols-2 md:gap-5">
+          <div className="rise mt-12 grid gap-8 text-[16px] leading-[1.85] [animation-delay:160ms] md:mt-16 md:grid-cols-2 md:gap-5">
             <div className="space-y-4 text-ink/80">
               {statement.ko.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
@@ -47,7 +47,7 @@ export default function AboutPage() {
                 <Mark />
               </p>
               <p className="mt-4 text-[15px] font-medium">{element.title}</p>
-              <p className="text-[13px] text-mute">{element.ko}</p>
+              <p className="text-[15px] text-mute">{element.ko}</p>
             </div>
           ))}
         </div>
@@ -60,14 +60,14 @@ export default function AboutPage() {
           {services.map((service, index) => (
             <div
               key={service.title}
-              className="reveal grid gap-1 border-b border-line py-4 text-[14px] first:pt-0 md:grid-cols-[3rem_1fr_1.4fr] md:gap-5"
+              className="reveal grid gap-1 border-b border-line py-4 text-[16px] first:pt-0 md:grid-cols-[3rem_1fr_1.4fr] md:gap-5"
             >
               <span className="tabular-nums text-mute">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <p>
                 <span className="font-medium">{service.title}</span>
-                <span className="block text-[13px] text-mute">{service.ko}</span>
+                <span className="block text-[15px] text-mute">{service.ko}</span>
               </p>
               <p className="leading-7 text-ink/75">{service.description}</p>
             </div>
@@ -80,7 +80,7 @@ export default function AboutPage() {
         <Label className="md:col-span-3">Process</Label>
         <ol className="grid gap-8 sm:grid-cols-2 md:col-span-9 lg:grid-cols-4 lg:gap-5">
           {process.map((step, index) => (
-            <li key={step.title} className="reveal text-[14px]">
+            <li key={step.title} className="reveal text-[16px]">
               <p className="tabular-nums text-mute">({String(index + 1).padStart(2, "0")})</p>
               <p className="mt-3 font-medium">
                 {step.title} <span className="font-normal text-mute">{step.ko}</span>
@@ -98,7 +98,7 @@ export default function AboutPage() {
           <p className="max-w-3xl text-[20px] leading-[1.6] tracking-[-0.01em] md:text-[26px]">
             {clients.join(", ")}
           </p>
-          <Link href="/contact" className="mt-10 inline-block text-[13px] hover:text-mute">
+          <Link href="/contact" className="mt-10 inline-block text-[15px] hover:text-mute">
             Start a project →
           </Link>
         </div>

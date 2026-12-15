@@ -4,7 +4,7 @@ import Mark from "./Mark";
 
 export default function Footer() {
   return (
-    <footer className="mt-auto border-t border-line px-5 pb-6 pt-10 text-[13px] md:px-8">
+    <footer className="mt-auto border-t border-line px-5 pb-6 pt-10 text-[15px] md:px-8">
       <div className="grid gap-8 md:grid-cols-12">
         <div className="md:col-span-6">
           <p className="flex items-baseline gap-2 font-semibold tracking-[0.06em]">

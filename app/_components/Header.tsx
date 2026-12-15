@@ -23,17 +23,17 @@ export default function Header() {
 
   return (
     <header className="site-header fixed left-0 top-0 z-50 w-full bg-paper/90 backdrop-blur-md">
-      <div className="flex h-14 items-center justify-between px-5 md:px-8">
+      <div className="flex h-16 items-center justify-between px-5 md:h-20 md:px-8">
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="flex items-baseline gap-2 text-[13px] font-semibold tracking-[0.06em]"
+          className="flex items-baseline gap-2 text-[15px] font-semibold tracking-[0.06em] md:text-[17px]"
         >
           <Mark />
           {site.name}
         </Link>
 
-        <nav className="hidden items-center gap-7 text-[13px] md:flex">
+        <nav className="hidden items-center gap-9 text-[15px] md:flex">
           {menu.map((item) => {
             const active = isActive(item.href);
             return (
@@ -54,7 +54,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="text-[13px] md:hidden"
+          className="text-[16px] md:hidden"
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
@@ -63,7 +63,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <div className="fixed inset-x-0 bottom-0 top-14 flex flex-col justify-between overflow-y-auto bg-paper px-5 pb-10 pt-8 md:hidden">
+        <div className="fixed inset-x-0 bottom-0 top-16 flex flex-col justify-between overflow-y-auto bg-paper px-5 pb-10 pt-8 md:hidden">
           <nav className="flex flex-col">
             {menu.map((item, index) => (
               <Link
@@ -72,7 +72,7 @@ export default function Header() {
                 onClick={() => setOpen(false)}
                 className="flex items-baseline gap-4 border-b border-line py-4"
               >
-                <span className="text-[13px] tabular-nums text-mute">
+                <span className="text-[15px] tabular-nums text-mute">
                   0{index + 1}
                 </span>
                 <span
@@ -85,7 +85,7 @@ export default function Header() {
               </Link>
             ))}
           </nav>
-          <div className="mt-10 flex flex-col gap-1 text-[13px] text-mute">
+          <div className="mt-10 flex flex-col gap-1 text-[15px] text-mute">
             <a href={`mailto:${site.email}`}>{site.email}</a>
             <a href={site.instagram.url} target="_blank" rel="noreferrer">
               Instagram {site.instagram.handle}

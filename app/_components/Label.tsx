@@ -7,7 +7,7 @@ export default function Label({
   className?: string;
 }) {
   return (
-    <p className={`text-[13px] text-mute ${className}`}>
+    <p className={`text-[15px] text-mute ${className}`}>
       ({children})
     </p>
   );

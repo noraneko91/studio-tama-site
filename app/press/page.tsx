@@ -18,7 +18,7 @@ export default function PressPage() {
     <main className="flex-1 px-5 pb-28 pt-12 md:px-8 md:pb-40 md:pt-20">
       <h1 className="rise mb-16 text-[32px] font-medium tracking-[-0.03em] md:mb-24 md:text-[48px]">
         Press
-        <sup className="ml-1 align-super text-[14px] font-normal tabular-nums text-mute md:text-[16px]">
+        <sup className="ml-1 align-super text-[16px] font-normal tabular-nums text-mute md:text-[16px]">
           ({press.length})
         </sup>
       </h1>
@@ -31,7 +31,7 @@ export default function PressPage() {
           >
             <Label className="md:col-span-3">{group.label}</Label>
             <div className="md:col-span-9">
-              <div className="grid grid-cols-[1fr_auto] gap-3 border-b border-line pb-2 text-[12px] text-mute md:grid-cols-[1.2fr_1.6fr_6rem]">
+              <div className="grid grid-cols-[1fr_auto] gap-3 border-b border-line pb-2 text-[13px] text-mute md:grid-cols-[1.2fr_1.6fr_6rem]">
                 <span>Publication</span>
                 <span className="hidden md:block">Project</span>
                 <span className="text-right">Issue</span>
@@ -43,7 +43,7 @@ export default function PressPage() {
                   return (
                     <div
                       key={`${item.publication}-${item.project}`}
-                      className="grid grid-cols-[1fr_auto] items-baseline gap-3 border-b border-line py-3 text-[13px] md:grid-cols-[1.2fr_1.6fr_6rem]"
+                      className="grid grid-cols-[1fr_auto] items-baseline gap-3 border-b border-line py-3 text-[15px] md:grid-cols-[1.2fr_1.6fr_6rem]"
                     >
                       <span>
                         <span className="font-medium">{item.publication}</span>

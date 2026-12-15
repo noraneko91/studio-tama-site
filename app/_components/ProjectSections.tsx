@@ -35,7 +35,7 @@ export default function ProjectSections({
             <section key={section.title ?? `photos-${i}`}>
               {section.title && (
                 <div className="mb-6 grid gap-3 border-t border-line pt-4 md:grid-cols-12 md:gap-5">
-                  <p className="text-[13px] tabular-nums text-mute md:col-span-3">
+                  <p className="text-[15px] tabular-nums text-mute md:col-span-3">
                     ({String(number).padStart(2, "0")})
                   </p>
                   <div className="max-w-2xl md:col-span-9">
@@ -43,7 +43,7 @@ export default function ProjectSections({
                       {section.title}
                     </h3>
                     {section.text && (
-                      <p className="mt-3 text-[14px] leading-7 text-ink/75">
+                      <p className="mt-3 text-[16px] leading-[1.85] text-ink/75">
                         {section.text}
                       </p>
                     )}
@@ -145,7 +145,7 @@ function Slider({
         ))}
       </div>
 
-      <div className="mt-3 flex items-baseline justify-between text-[13px] tabular-nums">
+      <div className="mt-3 flex items-baseline justify-between text-[15px] tabular-nums">
         <span>
           ({String(current + 1).padStart(2, "0")}
           <span className="text-mute"> / {String(images.length).padStart(2, "0")}</span>)
@@ -223,7 +223,7 @@ function Lightbox({
       role="dialog"
       aria-modal="true"
       aria-label="사진 크게 보기"
-      className="fixed inset-0 z-[70] flex flex-col bg-paper text-[13px]"
+      className="fixed inset-0 z-[70] flex flex-col bg-paper text-[15px]"
       onTouchStart={(event) => (touchX.current = event.touches[0].clientX)}
       onTouchEnd={(event) => {
         if (touchX.current === null) return;

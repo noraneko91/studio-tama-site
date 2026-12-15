@@ -33,7 +33,7 @@ export default function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-6 text-[14px]">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-6 text-[16px]">
       {fields.map((field) => (
         <label key={field.name} className="block">
           <FieldLabel text={field.label} required={field.required} />
@@ -60,7 +60,7 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="mt-2 self-start border border-ink px-6 py-3 text-[13px] transition-colors hover:bg-ink hover:text-paper"
+        className="mt-2 self-start border border-ink px-6 py-3 text-[15px] transition-colors hover:bg-ink hover:text-paper"
       >
         Send inquiry →
       </button>
@@ -70,7 +70,7 @@ export default function ContactForm() {
 
 function FieldLabel({ text, required }: { text: string; required?: boolean }) {
   return (
-    <span className="text-[13px] text-mute">
+    <span className="text-[15px] text-mute">
       {text}
       {required && <span aria-label="필수"> *</span>}
     </span>

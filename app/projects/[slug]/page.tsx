@@ -55,7 +55,7 @@ export default async function ProjectPage({ params }: Props) {
       {/* 제목 · 정보 · 대표 사진 */}
       <section className="grid gap-10 px-5 pb-20 pt-10 md:grid-cols-12 md:gap-5 md:px-8 md:pb-28 md:pt-16">
         <div className="flex flex-col md:col-span-5 md:pr-8">
-          <p className="rise text-[13px] text-mute">
+          <p className="rise text-[15px] text-mute">
             <Link href="/projects" className="hover:text-ink">
               Projects
             </Link>{" "}
@@ -66,7 +66,7 @@ export default async function ProjectPage({ params }: Props) {
             <span className="block text-mute">{project.place}</span>
           </h1>
 
-          <dl className="rise mt-10 border-t border-line text-[13px] [animation-delay:160ms] md:mt-auto">
+          <dl className="rise mt-10 border-t border-line text-[15px] [animation-delay:160ms] md:mt-auto">
             {details.map((detail) => (
               <div
                 key={detail.label}
@@ -106,11 +106,11 @@ export default async function ProjectPage({ params }: Props) {
               </h2>
             )}
             {project.concept.lead && (
-              <p className="mt-4 text-[16px] leading-8 md:text-[17px]">
+              <p className="mt-4 text-[16px] leading-8 md:text-[18px]">
                 {project.concept.lead}
               </p>
             )}
-            <div className="mt-6 space-y-4 text-[14px] leading-7 text-ink/75">
+            <div className="mt-6 space-y-4 text-[16px] leading-[1.85] text-ink/75">
               {project.concept.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -128,7 +128,7 @@ export default async function ProjectPage({ params }: Props) {
       {press.length > 0 && (
         <section className="grid gap-6 border-t border-line px-5 pb-20 pt-8 md:grid-cols-12 md:gap-5 md:px-8">
           <Label className="md:col-span-3">Press</Label>
-          <ul className="text-[13px] md:col-span-9">
+          <ul className="text-[15px] md:col-span-9">
             {press.map((item) => (
               <li
                 key={`${item.publication}-${item.kind}`}
@@ -149,7 +149,7 @@ export default async function ProjectPage({ params }: Props) {
       )}
 
       {/* 이전 · 다음 프로젝트 */}
-      <nav className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 border-t border-line px-5 py-8 text-[13px] md:px-8 md:py-10">
+      <nav className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 border-t border-line px-5 py-8 text-[15px] md:px-8 md:py-10">
         <Link href={`/projects/${prev.slug}`} className="group min-w-0">
           <span className="text-mute">← Prev</span>
           <span className="mt-1 block truncate font-medium group-hover:text-mute">

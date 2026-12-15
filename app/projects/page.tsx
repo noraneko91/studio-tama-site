@@ -15,11 +15,11 @@ export default function ProjectsPage() {
       <div className="mb-10 grid gap-4 md:grid-cols-12 md:gap-5">
         <h1 className="rise text-[32px] font-medium tracking-[-0.03em] md:col-span-6 md:text-[48px]">
           Projects
-          <sup className="ml-1 align-super text-[14px] font-normal tabular-nums text-mute md:text-[16px]">
+          <sup className="ml-1 align-super text-[16px] font-normal tabular-nums text-mute md:text-[16px]">
             ({projects.length})
           </sup>
         </h1>
-        <p className="rise max-w-md text-[14px] leading-7 text-mute [animation-delay:100ms] md:col-span-6 md:self-end">
+        <p className="rise max-w-md text-[16px] leading-[1.85] text-mute [animation-delay:100ms] md:col-span-6 md:self-end">
           리테일부터 F&amp;B까지, 스튜디오 타마가 구조와 동선, 재료와 빛으로
           풀어낸 공간들입니다.
         </p>

@@ -33,7 +33,7 @@ export default function RootLayout({
           <style>{`.intro-overlay{display:none}`}</style>
         </noscript>
       </head>
-      <body className="flex min-h-full flex-col bg-paper pt-14 font-sans text-ink">
+      <body className="flex min-h-full flex-col bg-paper pt-16 font-sans md:pt-20 text-ink">
         <Header />
         {children}
         <Footer />

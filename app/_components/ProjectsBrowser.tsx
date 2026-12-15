@@ -57,7 +57,7 @@ export function ProjectsView({
 
   return (
     <>
-      <div className="rise mb-8 flex items-baseline justify-between gap-6 border-y border-line py-3 text-[13px] [animation-delay:150ms]">
+      <div className="rise mb-8 flex items-baseline justify-between gap-6 border-y border-line py-3 text-[15px] [animation-delay:150ms]">
         <nav className="flex gap-5">
           {tabs.map((tab) => {
             const current = tab.slug === active?.slug;
@@ -120,7 +120,7 @@ function ProjectIndex({ list }: { list: Project[] }) {
   return (
     <div className="grid gap-5 lg:grid-cols-12">
       <div className="lg:col-span-8">
-        <div className="grid grid-cols-[2.25rem_1fr_auto] gap-x-3 border-b border-line pb-2 text-[12px] text-mute md:grid-cols-[2.25rem_2fr_1.2fr_1.2fr_3rem]">
+        <div className="grid grid-cols-[2.25rem_1fr_auto] gap-x-3 border-b border-line pb-2 text-[13px] text-mute md:grid-cols-[2.25rem_2fr_1.2fr_1.2fr_3rem]">
           <span>No.</span>
           <span>Project</span>
           <span className="hidden md:block">Type</span>
@@ -133,7 +133,7 @@ function ProjectIndex({ list }: { list: Project[] }) {
             href={`/projects/${project.slug}`}
             onMouseEnter={() => setHovered(project)}
             onFocus={() => setHovered(project)}
-            className="group grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-x-3 border-b border-line py-3.5 text-[13px] transition-colors md:grid-cols-[2.25rem_2fr_1.2fr_1.2fr_3rem]"
+            className="group grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-x-3 border-b border-line py-3.5 text-[15px] transition-colors md:grid-cols-[2.25rem_2fr_1.2fr_1.2fr_3rem]"
           >
             <span className="tabular-nums text-mute">
               {String(projects.indexOf(project) + 1).padStart(2, "0")}
@@ -159,7 +159,7 @@ function ProjectIndex({ list }: { list: Project[] }) {
       </div>
 
       <div className="hidden lg:col-span-4 lg:block">
-        <div className="sticky top-20">
+        <div className="sticky top-28">
           <div className="relative aspect-[3/4] overflow-hidden bg-tint">
             {list.map((project) => (
               <Image
@@ -175,7 +175,7 @@ function ProjectIndex({ list }: { list: Project[] }) {
             ))}
           </div>
           {hovered && (
-            <p className="mt-3 text-[13px] text-mute">
+            <p className="mt-3 text-[15px] text-mute">
               {hovered.type} · {hovered.area ?? hovered.location ?? hovered.date}
             </p>
           )}

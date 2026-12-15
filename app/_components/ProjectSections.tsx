@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import type React from "react";
 import {
   useCallback,
   useEffect,
@@ -10,6 +9,7 @@ import {
   useState,
 } from "react";
 import type { ProjectImage, ProjectSection } from "@/data/projects";
+import { ArrowButton, Counter } from "./ui";
 
 // 프로젝트 상세의 공간별 설명과 사진이에요.
 // 사진은 묶음마다 가로로 넘겨 보고(스와이프·화살표), 누르면 전체 화면으로 크게 봐요.
@@ -198,12 +198,9 @@ function Slider({
       </div>
 
       <div className="mt-3 flex items-center justify-between text-[15px] tabular-nums">
-        <span>
-          ({String(current + 1).padStart(2, "0")}
-          <span className="text-mute"> / {String(images.length).padStart(2, "0")}</span>)
-        </span>
+        <Counter index={current} total={images.length} />
         {!fits && (
-          <span className="flex gap-2">
+          <span className="-mr-3 flex">
             <ArrowButton direction={-1} disabled={edges.start} onClick={() => step(-1)} />
             <ArrowButton direction={1} disabled={edges.end} onClick={() => step(1)} />
           </span>
@@ -291,7 +288,7 @@ function Lightbox({
     });
     if (origin) {
       frame.current?.animate(
-        [transformFrom(origin), { transform: "none", borderRadius: "6px" }],
+        [transformFrom(origin), { transform: "none", borderRadius: "14px" }],
         { duration: OPEN_MS, easing: EASE },
       );
     }
@@ -337,7 +334,7 @@ function Lightbox({
     });
     const animation = frame.current?.animate(
       visible
-        ? [{ transform: "none", borderRadius: "6px" }, transformFrom(rect)]
+        ? [{ transform: "none", borderRadius: "14px" }, transformFrom(rect)]
         : [
             { transform: "none", opacity: 1 },
             { transform: "scale(0.94)", opacity: 0 },
@@ -411,7 +408,7 @@ function Lightbox({
       {/* 사진: 넘길 때는 자리와 크기가 부드럽게 바뀌어요 */}
       <div
         ref={frame}
-        className="fixed overflow-hidden rounded-[6px] bg-tint transition-[left,top,width,height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        className="fixed overflow-hidden rounded-soft bg-tint transition-[left,top,width,height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
         style={{ ...box, transformOrigin: "0 0" }}
         onClick={(event) => event.stopPropagation()}
       >
@@ -431,9 +428,8 @@ function Lightbox({
           style={{ height: HEAD }}
           onClick={(event) => event.stopPropagation()}
         >
-          <span className="tabular-nums">
-            ({String(index + 1).padStart(2, "0")}
-            <span className="text-mute"> / {String(total).padStart(2, "0")}</span>)
+          <span>
+            <Counter index={index} total={total} />
             {caption && <span className="ml-3 text-mute">{caption}</span>}
           </span>
           <button type="button" onClick={close} autoFocus className="hover:text-mute">
@@ -460,28 +456,5 @@ function Lightbox({
         </div>
       </div>
     </div>
-  );
-}
-
-// 동그란 화살표 버튼 (누르기 쉬운 크기)
-function ArrowButton({
-  direction,
-  disabled,
-  onClick,
-}: {
-  direction: number;
-  disabled?: boolean;
-  onClick: (event: React.MouseEvent) => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-label={direction < 0 ? "이전 사진" : "다음 사진"}
-      className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-paper text-[18px] transition-colors hover:border-ink hover:bg-ink hover:text-paper disabled:pointer-events-none disabled:text-line"
-    >
-      {direction < 0 ? "←" : "→"}
-    </button>
   );
 }

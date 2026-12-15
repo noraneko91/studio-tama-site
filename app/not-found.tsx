@@ -1,5 +1,5 @@
-import Link from "next/link";
 import Mark from "./_components/Mark";
+import { ArrowLink } from "./_components/ui";
 
 export default function NotFound() {
   return (
@@ -13,9 +13,9 @@ export default function NotFound() {
       <p className="mt-3 text-[16px] text-mute">
         찾으시는 페이지가 없거나 주소가 바뀌었어요.
       </p>
-      <Link href="/" className="mt-10 text-[15px] hover:text-mute">
-        ← Back to home
-      </Link>
+      <ArrowLink href="/" back className="mt-10">
+        Back to home
+      </ArrowLink>
     </main>
   );
 }

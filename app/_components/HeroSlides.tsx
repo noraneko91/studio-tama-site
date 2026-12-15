@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import type { ProjectImage } from "@/data/projects";
+import { ArrowButton, Counter } from "./ui";
 
 export type Slide = {
   href: string;
@@ -48,7 +49,7 @@ export default function HeroSlides({
 
         <div className="hidden text-[15px] md:block">
           <Controls index={index} total={slides.length} go={go} />
-          <Link href={slide.href} className="mt-3 block hover:text-mute">
+          <Link href={slide.href} className="mt-2 block hover:text-mute">
             <span className="font-medium">{slide.title}</span>
             <span className="block text-mute">{slide.meta}</span>
           </Link>
@@ -81,7 +82,7 @@ export default function HeroSlides({
         </Link>
 
         {/* 모바일: 사진 아래에 정보 */}
-        <div className="flex items-baseline justify-between gap-4 pt-3 text-[15px] md:hidden">
+        <div className="flex items-center justify-between gap-4 pt-2 text-[15px] md:hidden">
           <Link href={slide.href} className="min-w-0 truncate">
             {slide.title}
           </Link>
@@ -102,27 +103,10 @@ function Controls({
   go: (step: number) => void;
 }) {
   return (
-    <div className="flex shrink-0 items-baseline gap-4 tabular-nums">
-      <button
-        type="button"
-        onClick={() => go(-1)}
-        className="text-mute hover:text-ink"
-        aria-label="이전 사진"
-      >
-        ←
-      </button>
-      <span>
-        ({String(index + 1).padStart(2, "0")}
-        <span className="text-mute"> / {String(total).padStart(2, "0")}</span>)
-      </span>
-      <button
-        type="button"
-        onClick={() => go(1)}
-        className="text-mute hover:text-ink"
-        aria-label="다음 사진"
-      >
-        →
-      </button>
+    <div className="-mx-3 flex shrink-0 items-center gap-1">
+      <ArrowButton direction={-1} onClick={() => go(-1)} />
+      <Counter index={index} total={total} />
+      <ArrowButton direction={1} onClick={() => go(1)} />
     </div>
   );
 }

@@ -5,6 +5,7 @@ import { press } from "@/data/press";
 import { elements, process, services, statement } from "@/data/site";
 import Label from "../_components/Label";
 import Mark from "../_components/Mark";
+import { ArrowLink } from "../_components/ui";
 
 export const metadata: Metadata = {
   title: "About",
@@ -153,9 +154,9 @@ export default function AboutPage() {
           <p className="max-w-3xl text-[20px] leading-[1.6] tracking-[-0.01em] md:text-[26px]">
             {clients.join(", ")}
           </p>
-          <Link href="/contact" className="mt-10 inline-block text-[15px] hover:text-mute">
-            Start a project →
-          </Link>
+          <ArrowLink href="/contact" className="mt-10">
+            Start a project
+          </ArrowLink>
         </div>
       </section>
     </main>

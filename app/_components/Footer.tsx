@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { site } from "@/data/site";
 import Mark from "./Mark";
+import { ArrowLink } from "./ui";
 
 export default function Footer() {
   return (
@@ -30,9 +30,9 @@ export default function Footer() {
 
         <div className="flex flex-col gap-1 md:col-span-3">
           <p>{site.location}</p>
-          <Link href="/contact" className="hover:text-mute">
-            Project inquiry →
-          </Link>
+          <ArrowLink href="/contact" className="self-start">
+            Project inquiry
+          </ArrowLink>
         </div>
       </div>
 

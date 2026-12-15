@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import type React from "react";
 import {
   useCallback,
   useEffect,
@@ -125,11 +126,44 @@ function Slider({
     return () => window.removeEventListener("resize", update);
   }, [update]);
 
-  const scroll = (direction: number) => {
+  // 한 장씩 넘기기 (화살표·마우스 휠 공통)
+  const step = useCallback((direction: number) => {
+    const el = track.current;
+    if (!el) return false;
+    const atStart = el.scrollLeft <= 4;
+    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+    if ((direction < 0 && atStart) || (direction > 0 && atEnd)) return false;
+    const items = Array.from(el.children) as HTMLElement[];
+    const now = Math.max(
+      0,
+      items.findIndex((item) => item.offsetLeft >= el.scrollLeft - 4),
+    );
+    const target = items[Math.min(Math.max(now + direction, 0), items.length - 1)];
+    el.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+    return true;
+  }, []);
+
+  // 사진 줄 위에서 마우스 휠을 굴리면 옆으로 한 장씩 넘어가요.
+  // 맨 끝에 닿으면 원래대로 페이지가 위아래로 스크롤돼요.
+  useEffect(() => {
     const el = track.current;
     if (!el) return;
-    el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: "smooth" });
-  };
+    let lockedUntil = 0;
+    const onWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return; // 트랙패드 가로 밀기는 그대로
+      const direction = Math.sign(event.deltaY);
+      if (!direction) return;
+      const atStart = el.scrollLeft <= 4;
+      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+      if ((direction < 0 && atStart) || (direction > 0 && atEnd)) return;
+      event.preventDefault();
+      if (Date.now() < lockedUntil) return;
+      lockedUntil = Date.now() + 450;
+      step(direction);
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [step]);
 
   const fits = edges.start && edges.end; // 사진이 한 화면에 다 들어오면 화살표를 숨겨요
 
@@ -138,7 +172,7 @@ function Slider({
       <div
         ref={track}
         onScroll={update}
-        className="flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain [scrollbar-width:none] md:gap-5 [&::-webkit-scrollbar]:hidden"
+        className="relative flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain [scrollbar-width:none] md:gap-5 [&::-webkit-scrollbar]:hidden"
       >
         {images.map((image, i) => (
           <button
@@ -163,31 +197,15 @@ function Slider({
         ))}
       </div>
 
-      <div className="mt-3 flex items-baseline justify-between text-[15px] tabular-nums">
+      <div className="mt-3 flex items-center justify-between text-[15px] tabular-nums">
         <span>
           ({String(current + 1).padStart(2, "0")}
           <span className="text-mute"> / {String(images.length).padStart(2, "0")}</span>)
         </span>
         {!fits && (
-          <span className="flex gap-4">
-            <button
-              type="button"
-              onClick={() => scroll(-1)}
-              disabled={edges.start}
-              aria-label="이전 사진"
-              className="hover:text-mute disabled:text-line"
-            >
-              ←
-            </button>
-            <button
-              type="button"
-              onClick={() => scroll(1)}
-              disabled={edges.end}
-              aria-label="다음 사진"
-              className="hover:text-mute disabled:text-line"
-            >
-              →
-            </button>
+          <span className="flex gap-2">
+            <ArrowButton direction={-1} disabled={edges.start} onClick={() => step(-1)} />
+            <ArrowButton direction={1} disabled={edges.end} onClick={() => step(1)} />
           </span>
         )}
       </div>
@@ -346,14 +364,26 @@ function Lightbox({
     };
     const onResize = () =>
       setViewport({ width: window.innerWidth, height: window.innerHeight });
+    // 마우스 휠로도 한 장씩 넘겨요
+    let lockedUntil = 0;
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      const delta =
+        Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      if (Math.abs(delta) < 4 || Date.now() < lockedUntil) return;
+      lockedUntil = Date.now() + 500;
+      go(Math.sign(delta));
+    };
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
+    window.addEventListener("wheel", onWheel, { passive: false });
     // 열려 있는 동안 뒤 페이지가 스크롤되지 않게
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("wheel", onWheel);
       document.body.style.overflow = overflow;
     };
   }, [go, close]);
@@ -410,29 +440,48 @@ function Lightbox({
             (Close)
           </button>
         </div>
-        <button
-          type="button"
-          onClick={(event) => {
-            event.stopPropagation();
-            go(-1);
-          }}
-          aria-label="이전 사진"
-          className="absolute bottom-10 left-0 top-14 hidden w-20 items-center justify-center text-[18px] hover:text-mute md:flex"
-        >
-          ←
-        </button>
-        <button
-          type="button"
-          onClick={(event) => {
-            event.stopPropagation();
-            go(1);
-          }}
-          aria-label="다음 사진"
-          className="absolute bottom-10 right-0 top-14 hidden w-20 items-center justify-center text-[18px] hover:text-mute md:flex"
-        >
-          →
-        </button>
+        <div className="absolute bottom-10 left-0 top-14 hidden w-20 items-center justify-center md:flex">
+          <ArrowButton
+            direction={-1}
+            onClick={(event) => {
+              event.stopPropagation();
+              go(-1);
+            }}
+          />
+        </div>
+        <div className="absolute bottom-10 right-0 top-14 hidden w-20 items-center justify-center md:flex">
+          <ArrowButton
+            direction={1}
+            onClick={(event) => {
+              event.stopPropagation();
+              go(1);
+            }}
+          />
+        </div>
       </div>
     </div>
+  );
+}
+
+// 동그란 화살표 버튼 (누르기 쉬운 크기)
+function ArrowButton({
+  direction,
+  disabled,
+  onClick,
+}: {
+  direction: number;
+  disabled?: boolean;
+  onClick: (event: React.MouseEvent) => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={direction < 0 ? "이전 사진" : "다음 사진"}
+      className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-paper text-[18px] transition-colors hover:border-ink hover:bg-ink hover:text-paper disabled:pointer-events-none disabled:text-line"
+    >
+      {direction < 0 ? "←" : "→"}
+    </button>
   );
 }

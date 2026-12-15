@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { projects } from "@/data/projects";
+import { getProject, projects } from "@/data/projects";
+import { press } from "@/data/press";
 import { elements, process, services, statement } from "@/data/site";
 import Label from "../_components/Label";
 import Mark from "../_components/Mark";
@@ -11,6 +12,12 @@ export const metadata: Metadata = {
 
 // 함께 작업한 브랜드 (프로젝트 목록에서 자동으로 모아요)
 const clients = [...new Set(projects.map((project) => project.client))];
+
+// 소개된 매체 (data/press.ts)
+const pressGroups = [
+  { kind: "Magazine", label: "Magazine" },
+  { kind: "Online", label: "Online" },
+] as const;
 
 export default function AboutPage() {
   return (
@@ -89,6 +96,54 @@ export default function AboutPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      {/* 소개된 매체 */}
+      <section
+        id="press"
+        className="grid gap-6 border-t border-line px-5 pb-24 pt-8 md:grid-cols-12 md:gap-5 md:px-8 md:pb-32"
+      >
+        <Label className="md:col-span-3">Press</Label>
+        <div className="flex flex-col gap-12 md:col-span-9">
+          {pressGroups.map((group) => (
+            <div key={group.kind}>
+              <p className="border-b border-line pb-2 text-[15px] text-mute">
+                {group.label}
+              </p>
+              {press
+                .filter((item) => item.kind === group.kind)
+                .map((item) => {
+                  const project = getProject(item.project);
+                  return (
+                    <div
+                      key={`${item.publication}-${item.project}`}
+                      className="reveal grid grid-cols-[1fr_auto] items-baseline gap-x-3 border-b border-line py-3 text-[16px] md:grid-cols-[1.2fr_1.6fr_6rem]"
+                    >
+                      <span>
+                        <span className="font-medium">{item.publication}</span>
+                        {item.note && (
+                          <span className="ml-2 text-mute">({item.note})</span>
+                        )}
+                      </span>
+                      <span className="order-last col-span-2 text-[15px] md:order-none md:col-span-1 md:text-[16px]">
+                        {project && (
+                          <Link
+                            href={`/projects/${project.slug}`}
+                            className="text-mute hover:text-ink"
+                          >
+                            {project.name} {project.place}
+                          </Link>
+                        )}
+                      </span>
+                      <span className="text-right tabular-nums text-mute">
+                        {item.issue ?? ""}
+                      </span>
+                    </div>
+                  );
+                })}
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* 함께한 브랜드 */}

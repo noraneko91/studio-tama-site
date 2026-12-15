@@ -10,7 +10,6 @@ import Mark from "./Mark";
 const menu = [
   { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
-  { label: "Press", href: "/press" },
   { label: "Contact", href: "/contact" },
 ];
 

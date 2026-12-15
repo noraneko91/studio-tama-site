@@ -5,7 +5,7 @@ import {
   projects,
   projectYear,
 } from "@/data/projects";
-import { elements, intro, services, statement } from "@/data/site";
+import { intro, services } from "@/data/site";
 import HeroSlides, { type Slide } from "./_components/HeroSlides";
 import Intro from "./_components/Intro";
 import Label from "./_components/Label";
@@ -66,40 +66,8 @@ export default function Home() {
         <HeroSlides slides={slides} />
       </div>
 
-      {/* 스튜디오 소개 */}
-      <section className="grid gap-6 px-5 pb-24 pt-28 md:grid-cols-12 md:gap-5 md:px-8 md:pb-32 md:pt-40">
-        <Label className="md:col-span-3">Studio</Label>
-        <div className="md:col-span-9">
-          <h2 className="reveal max-w-4xl text-[26px] font-medium leading-[1.4] tracking-[-0.02em] md:text-[40px]">
-            {statement.headline}
-          </h2>
-
-          {/* 구조 · 동선 · 재료 · 빛 */}
-          <ul className="reveal mt-12 flex flex-wrap gap-x-6 gap-y-2 text-[15px] md:mt-16">
-            {elements.map((element) => (
-              <li key={element.title}>
-                ({element.title}
-                <span className="text-mute"> {element.ko}</span>)
-              </li>
-            ))}
-          </ul>
-
-          <div className="reveal mt-8 grid gap-6 border-t border-line pt-6 text-[16px] leading-[1.85] md:grid-cols-2 md:gap-5">
-            <p className="text-ink/80">{statement.ko.join(" ")}</p>
-            <p className="text-mute">{statement.en.join(" ")}</p>
-          </div>
-
-          <Link
-            href="/about"
-            className="mt-8 inline-block text-[15px] hover:text-mute"
-          >
-            About the studio →
-          </Link>
-        </div>
-      </section>
-
       {/* 최근 프로젝트 */}
-      <section className="px-5 pb-28 md:px-8 md:pb-40">
+      <section className="px-5 pb-28 pt-20 md:px-8 md:pb-40 md:pt-28">
         <div className="mb-6 flex items-baseline justify-between border-b border-line pb-3">
           <Label>Selected Projects</Label>
           <Link href="/projects" className="text-[15px] hover:text-mute">

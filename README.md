@@ -17,10 +17,10 @@ npm run dev     # http://localhost:3000
 | 바꾸고 싶은 것 | 파일 |
 |---|---|
 | 프로젝트 추가 · 수정 | `data/projects.ts` + `public/images/projects/<slug>/` 사진 폴더 |
-| 언론 보도 | `data/press.ts` |
+| 언론 보도 (About 페이지의 Press) | `data/press.ts` |
 | 연락처, 소개 글, 서비스, 진행 과정 | `data/site.ts` |
 | 색 · 글씨체 · 애니메이션 | `app/globals.css` |
-| 페이지 구성 | `app/page.tsx`(메인), `app/projects/`, `app/about/`, `app/press/`, `app/contact/` |
+| 페이지 구성 | `app/page.tsx`(메인), `app/projects/`, `app/about/`, `app/contact/` |
 
 ## 포트폴리오 추가하기
 

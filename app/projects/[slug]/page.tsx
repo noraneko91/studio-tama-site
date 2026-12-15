@@ -66,7 +66,7 @@ export default async function ProjectPage({ params }: Props) {
             <span className="block text-mute">{project.place}</span>
           </h1>
 
-          <dl className="rise mt-10 border-t border-line text-[15px] [animation-delay:160ms] md:mt-auto">
+          <dl className="rise mt-8 border-t border-line text-[15px] [animation-delay:160ms] md:mt-10">
             {details.map((detail) => (
               <div
                 key={detail.label}
@@ -77,11 +77,32 @@ export default async function ProjectPage({ params }: Props) {
               </div>
             ))}
           </dl>
+
+          {/* 프로젝트 설명 */}
+          {project.concept && (
+            <div className="rise mt-10 [animation-delay:240ms]">
+              {project.concept.title && (
+                <h2 className="text-[20px] font-medium leading-[1.4] tracking-[-0.02em] md:text-[24px]">
+                  {project.concept.title}
+                </h2>
+              )}
+              {project.concept.lead && (
+                <p className="mt-3 text-[16px] leading-[1.75] md:text-[17px]">
+                  {project.concept.lead}
+                </p>
+              )}
+              <div className="mt-5 space-y-4 text-[16px] leading-[1.85] text-ink/75">
+                {project.concept.body.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="md:col-span-7">
           <ViewTransition name={`project-${project.slug}`} share="project-morph">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-soft bg-tint">
+            <div className="relative aspect-[6/5] overflow-hidden rounded-soft bg-tint md:sticky md:top-28 md:aspect-auto md:h-[min(52svh,520px)]">
               <Image
                 src={project.cover.src}
                 alt={alt}
@@ -94,30 +115,6 @@ export default async function ProjectPage({ params }: Props) {
           </ViewTransition>
         </div>
       </section>
-
-      {/* 프로젝트 설명 */}
-      {project.concept && (
-        <section className="grid gap-6 border-t border-line px-5 pb-20 pt-8 md:grid-cols-12 md:gap-5 md:px-8 md:pb-28">
-          <Label className="md:col-span-3">Concept</Label>
-          <div className="max-w-2xl md:col-span-9">
-            {project.concept.title && (
-              <h2 className="text-[22px] font-medium tracking-[-0.02em] md:text-[28px]">
-                {project.concept.title}
-              </h2>
-            )}
-            {project.concept.lead && (
-              <p className="mt-4 text-[16px] leading-8 md:text-[18px]">
-                {project.concept.lead}
-              </p>
-            )}
-            <div className="mt-6 space-y-4 text-[16px] leading-[1.85] text-ink/75">
-              {project.concept.body.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* 공간별 설명과 사진: 가로로 넘겨 보고, 누르면 크게 봐요 */}
       <div className="px-5 pb-24 md:px-8 md:pb-32">

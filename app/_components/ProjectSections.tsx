@@ -1,7 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import type { ProjectImage, ProjectSection } from "@/data/projects";
 
 // 프로젝트 상세의 공간별 설명과 사진이에요.
@@ -18,6 +24,8 @@ export default function ProjectSections({
     section.images.map((image) => ({ image, caption: section.title })),
   );
   const [open, setOpen] = useState<number | null>(null);
+  // 누른 사진의 화면 위치 (여기서부터 커지며 앞으로 나와요)
+  const [origin, setOrigin] = useState<DOMRect | null>(null);
 
   // 제목이 있는 묶음에만 (01), (02)처럼 번호를 붙이고,
   // 묶음마다 전체 사진 중 몇 번째부터 시작하는지 미리 계산해요.
@@ -53,7 +61,11 @@ export default function ProjectSections({
               <Slider
                 images={section.images}
                 alt={alt}
-                onOpen={(index) => setOpen(start + index)}
+                start={start}
+                onOpen={(index, rect) => {
+                  setOrigin(rect);
+                  setOpen(start + index);
+                }}
               />
             </section>
           );
@@ -64,6 +76,7 @@ export default function ProjectSections({
         <Lightbox
           photos={photos}
           index={open}
+          origin={origin}
           alt={alt}
           onChange={setOpen}
           onClose={() => setOpen(null)}
@@ -77,11 +90,13 @@ export default function ProjectSections({
 function Slider({
   images,
   alt,
+  start,
   onOpen,
 }: {
   images: ProjectImage[];
   alt: string;
-  onOpen: (index: number) => void;
+  start: number;
+  onOpen: (index: number, rect: DOMRect) => void;
 }) {
   const track = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
@@ -129,7 +144,10 @@ function Slider({
           <button
             key={image.src}
             type="button"
-            onClick={() => onOpen(i)}
+            data-photo={start + i}
+            onClick={(event) =>
+              onOpen(i, event.currentTarget.getBoundingClientRect())
+            }
             aria-label={`사진 크게 보기 ${i + 1}`}
             className="group relative h-[35svh] shrink-0 snap-start overflow-hidden rounded-soft bg-tint md:h-[43svh] md:max-h-[500px]"
             style={{ aspectRatio: `${image.width} / ${image.height}` }}
@@ -177,53 +195,179 @@ function Slider({
   );
 }
 
-// 전체 화면 사진 보기. ← → 키로 넘기고, Esc나 Close로 닫아요.
+// 전체 화면 사진 보기. 누른 사진이 제자리에서 커지며 앞으로 나오고,
+// 닫으면 다시 원래 자리로 돌아가요. ← → 키로 넘기고, Esc나 Close로 닫아요.
+const OPEN_MS = 560;
+const CLOSE_MS = 420;
+const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+const HEAD = 56; // 위쪽 정보 줄 높이
+const FOOT = 40; // 아래 여백
+
 function Lightbox({
   photos,
   index,
+  origin,
   alt,
   onChange,
   onClose,
 }: {
   photos: { image: ProjectImage; caption?: string }[];
   index: number;
+  origin: DOMRect | null;
   alt: string;
   onChange: (index: number) => void;
   onClose: () => void;
 }) {
   const total = photos.length;
+  const frame = useRef<HTMLDivElement>(null);
+  const backdrop = useRef<HTMLDivElement>(null);
+  const chrome = useRef<HTMLDivElement>(null);
+  const closing = useRef(false);
+  const [moved, setMoved] = useState(false); // 한 번이라도 넘겼는지
+  const [viewport, setViewport] = useState(() => ({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  }));
+
+  const { image, caption } = photos[index];
+
+  // 화면 안에서 사진이 놓일 자리 (비율 유지, 가운데)
+  const padX = viewport.width >= 768 ? 80 : 20;
+  const availW = viewport.width - padX * 2;
+  const availH = viewport.height - HEAD - FOOT;
+  const fit = Math.min(availW / image.width, availH / image.height);
+  const box = {
+    width: image.width * fit,
+    height: image.height * fit,
+    left: (viewport.width - image.width * fit) / 2,
+    top: HEAD + (availH - image.height * fit) / 2,
+  };
+
+  const reduced = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 어떤 사각형(rect) 위치로 보이게 하는 transform
+  const transformFrom = useCallback(
+    (rect: DOMRect) => {
+      const sx = rect.width / box.width;
+      const sy = rect.height / box.height;
+      return {
+        transform: `translate(${rect.left - box.left}px, ${rect.top - box.top}px) scale(${sx}, ${sy})`,
+        borderRadius: `${14 / sx}px / ${14 / sy}px`,
+      };
+    },
+    [box.left, box.top, box.width, box.height],
+  );
+
+  // 열릴 때: 누른 사진 자리에서 커지며 앞으로
+  useLayoutEffect(() => {
+    if (reduced()) return;
+    backdrop.current?.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: OPEN_MS * 0.7,
+      easing: "ease-out",
+    });
+    chrome.current?.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 300,
+      delay: OPEN_MS * 0.5,
+      fill: "backwards",
+    });
+    if (origin) {
+      frame.current?.animate(
+        [transformFrom(origin), { transform: "none", borderRadius: "6px" }],
+        { duration: OPEN_MS, easing: EASE },
+      );
+    }
+    // 처음 열릴 때 한 번만
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // 크게 보는 동안 원래 자리의 사진은 비워 둬요 (앞으로 나온 것처럼)
+  useEffect(() => {
+    const thumb = document.querySelector<HTMLElement>(`[data-photo="${index}"]`);
+    if (thumb) thumb.style.visibility = "hidden";
+    return () => {
+      if (thumb) thumb.style.visibility = "";
+    };
+  }, [index]);
+
+  // 닫을 때: 지금 사진의 원래 자리로 돌아가요
+  const close = useCallback(() => {
+    if (closing.current) return;
+    closing.current = true;
+    if (reduced()) return onClose();
+
+    const thumb = document.querySelector<HTMLElement>(`[data-photo="${index}"]`);
+    const track = thumb?.parentElement;
+    // 넘겨 본 사진이 줄 밖에 있으면 줄을 그 사진 쪽으로 옮겨 둬요
+    if (thumb && track) {
+      const left = thumb.offsetLeft;
+      if (left < track.scrollLeft || left + thumb.offsetWidth > track.scrollLeft + track.clientWidth) {
+        track.scrollTo({ left, behavior: "instant" });
+      }
+    }
+    const rect = thumb?.getBoundingClientRect();
+    const visible = rect && rect.bottom > 0 && rect.top < window.innerHeight;
+
+    chrome.current?.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 150,
+      fill: "forwards",
+    });
+    backdrop.current?.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: CLOSE_MS,
+      easing: "ease-in",
+      fill: "forwards",
+    });
+    const animation = frame.current?.animate(
+      visible
+        ? [{ transform: "none", borderRadius: "6px" }, transformFrom(rect)]
+        : [
+            { transform: "none", opacity: 1 },
+            { transform: "scale(0.94)", opacity: 0 },
+          ],
+      { duration: CLOSE_MS, easing: EASE, fill: "forwards" },
+    );
+    if (animation) animation.onfinish = onClose;
+    else onClose();
+  }, [index, onClose, transformFrom]);
+
   const go = useCallback(
-    (step: number) => onChange((index + step + total) % total),
+    (step: number) => {
+      setMoved(true);
+      onChange((index + step + total) % total);
+    },
     [index, total, onChange],
   );
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") close();
       if (event.key === "ArrowRight") go(1);
       if (event.key === "ArrowLeft") go(-1);
     };
+    const onResize = () =>
+      setViewport({ width: window.innerWidth, height: window.innerHeight });
     window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
     // 열려 있는 동안 뒤 페이지가 스크롤되지 않게
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
       document.body.style.overflow = overflow;
     };
-  }, [go, onClose]);
+  }, [go, close]);
 
   // 모바일: 좌우로 밀어서 넘기기
   const touchX = useRef<number | null>(null);
-
-  const { image, caption } = photos[index];
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="사진 크게 보기"
-      className="fixed inset-0 z-[70] flex flex-col bg-paper text-[15px]"
+      className="fixed inset-0 z-[70] text-[15px]"
+      onClick={close}
       onTouchStart={(event) => (touchX.current = event.touches[0].clientX)}
       onTouchEnd={(event) => {
         if (touchX.current === null) return;
@@ -232,28 +376,39 @@ function Lightbox({
         touchX.current = null;
       }}
     >
-      <div className="flex h-14 shrink-0 items-center justify-between px-5 md:px-8">
-        <span className="tabular-nums">
-          ({String(index + 1).padStart(2, "0")}
-          <span className="text-mute"> / {String(total).padStart(2, "0")}</span>)
-          {caption && <span className="ml-3 text-mute">{caption}</span>}
-        </span>
-        <button type="button" onClick={onClose} autoFocus className="hover:text-mute">
-          (Close)
-        </button>
+      <div ref={backdrop} className="absolute inset-0 bg-paper" />
+
+      {/* 사진: 넘길 때는 자리와 크기가 부드럽게 바뀌어요 */}
+      <div
+        ref={frame}
+        className="fixed overflow-hidden rounded-[6px] bg-tint transition-[left,top,width,height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        style={{ ...box, transformOrigin: "0 0" }}
+        onClick={(event) => event.stopPropagation()}
+      >
+        <Image
+          key={image.src}
+          src={image.src}
+          alt={alt}
+          fill
+          sizes="100vw"
+          className={`object-cover ${moved ? "lightbox-swap" : ""}`}
+        />
       </div>
 
-      <div className="relative min-h-0 flex-1 px-5 md:px-20" onClick={onClose}>
-        <div className="relative h-full w-full">
-          <Image
-            key={image.src}
-            src={image.src}
-            alt={alt}
-            fill
-            sizes="100vw"
-            className="rise object-contain"
-            onClick={(event) => event.stopPropagation()}
-          />
+      <div ref={chrome}>
+        <div
+          className="absolute inset-x-0 top-0 flex items-center justify-between px-5 md:px-8"
+          style={{ height: HEAD }}
+          onClick={(event) => event.stopPropagation()}
+        >
+          <span className="tabular-nums">
+            ({String(index + 1).padStart(2, "0")}
+            <span className="text-mute"> / {String(total).padStart(2, "0")}</span>)
+            {caption && <span className="ml-3 text-mute">{caption}</span>}
+          </span>
+          <button type="button" onClick={close} autoFocus className="hover:text-mute">
+            (Close)
+          </button>
         </div>
         <button
           type="button"
@@ -262,7 +417,7 @@ function Lightbox({
             go(-1);
           }}
           aria-label="이전 사진"
-          className="absolute inset-y-0 left-0 hidden w-20 items-center justify-center text-[18px] hover:text-mute md:flex"
+          className="absolute bottom-10 left-0 top-14 hidden w-20 items-center justify-center text-[18px] hover:text-mute md:flex"
         >
           ←
         </button>
@@ -273,12 +428,11 @@ function Lightbox({
             go(1);
           }}
           aria-label="다음 사진"
-          className="absolute inset-y-0 right-0 hidden w-20 items-center justify-center text-[18px] hover:text-mute md:flex"
+          className="absolute bottom-10 right-0 top-14 hidden w-20 items-center justify-center text-[18px] hover:text-mute md:flex"
         >
           →
         </button>
       </div>
-      <div className="h-10 shrink-0" />
     </div>
   );
 }

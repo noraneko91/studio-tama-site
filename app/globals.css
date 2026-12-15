@@ -213,3 +213,19 @@ html[data-intro="playing"] .rise {
     animation-delay: 0s !important;
   }
 }
+
+/* 크게 보기에서 사진을 넘길 때 살짝 겹치며 바뀌어요 */
+@keyframes lightbox-swap {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+}
+.lightbox-swap {
+  animation: lightbox-swap 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox-swap {
+    animation: none;
+  }
+}

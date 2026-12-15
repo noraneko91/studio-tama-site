@@ -1,19 +1,17 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
+import { site } from "@/data/site";
 import { INTRO_KEY } from "./introKey";
 
-const COUNT_DURATION = 1800; // 숫자가 000 → 100 까지 올라가는 시간(ms)
-const HOLD = 400; // 100이 된 뒤 잠깐 멈추는 시간(ms)
-const CURTAIN = 1000; // 화면이 위로 걷히는 시간(ms)
+const HOLD = 2000; // 괄호가 모이고 별이 내려앉을 때까지 기다리는 시간(ms)
+const FADE = 700; // 화면이 사라지는 시간(ms)
 
-const letters = ["T", "A", "("];
-const lettersAfter = [")", "A"];
-
-// html 태그의 data-intro 값으로 상태를 표시해요.
-// playing: 인트로 재생 중 / leaving: 걷히는 중 / done: 끝 (globals.css에서 사용)
+// 처음 들어왔을 때 한 번만 보여주는 인트로예요.
+// 양쪽 괄호가 가운데로 모여 공간을 감싸고, 그 안에 별(개념)이 내려앉아요. → ( * )
+// html 태그의 data-intro 값으로 상태를 표시해요. (globals.css에서 사용)
+// playing: 재생 중 / leaving: 사라지는 중 / done: 끝
 export default function Intro() {
-  const [count, setCount] = useState(0);
   const [leaving, setLeaving] = useState(false);
   const skip = useRef<() => void>(() => {});
 
@@ -34,15 +32,12 @@ export default function Intro() {
     }
     root.dataset.intro = "playing";
 
-    let frame = 0;
     let left = false;
     const timers: number[] = [];
 
     const leave = () => {
       if (left) return;
       left = true;
-      cancelAnimationFrame(frame);
-      setCount(100);
       setLeaving(true);
       root.dataset.intro = "leaving";
       try {
@@ -51,26 +46,13 @@ export default function Intro() {
       timers.push(
         window.setTimeout(() => {
           root.dataset.intro = "done";
-        }, CURTAIN),
+        }, FADE),
       );
     };
     skip.current = leave;
-
-    // 숫자 카운터: 처음엔 빠르게, 끝에서는 천천히 올라가요.
-    const start = performance.now();
-    const tick = (now: number) => {
-      const progress = Math.min((now - start) / COUNT_DURATION, 1);
-      setCount(Math.round((1 - Math.pow(1 - progress, 3)) * 100));
-      if (progress < 1) {
-        frame = requestAnimationFrame(tick);
-      } else {
-        timers.push(window.setTimeout(leave, HOLD));
-      }
-    };
-    frame = requestAnimationFrame(tick);
+    timers.push(window.setTimeout(leave, HOLD));
 
     return () => {
-      cancelAnimationFrame(frame);
       timers.forEach(clearTimeout);
       root.dataset.intro = "done";
     };
@@ -80,53 +62,18 @@ export default function Intro() {
     <div
       aria-hidden="true"
       onClick={() => skip.current()}
-      className={`intro-overlay fixed inset-0 z-[60] flex cursor-pointer flex-col justify-between overflow-hidden bg-ink px-6 py-8 text-white md:px-12 md:py-10 ${
+      className={`intro-overlay fixed inset-0 z-[60] flex cursor-pointer flex-col items-center justify-center bg-paper ${
         leaving ? "intro-leave" : ""
       }`}
     >
-      <div className="intro-flash pointer-events-none absolute inset-0 bg-white" />
-
-      <div className="intro-fade flex justify-between text-[11px] tracking-[0.35em] text-white/40">
-        <span>STUDIO TAMA</span>
-        <span>SEOUL, KOREA</span>
-      </div>
-
-      <div className="intro-logo flex items-baseline justify-center font-logo text-[20vw] font-medium leading-none tracking-[0.02em] md:text-[200px]">
-        {letters.map((letter, i) => (
-          <span
-            key={i}
-            className="intro-char inline-block"
-            style={{ animationDelay: `${i * 90}ms` }}
-          >
-            {letter}
-          </span>
-        ))}
-        <span
-          className="intro-char relative inline-block font-display font-normal italic"
-          style={{ animationDelay: `${letters.length * 90}ms` }}
-        >
-          m
-          <span className="intro-star absolute -top-[0.5em] left-1/2 -translate-x-1/2 font-logo text-[0.55em] not-italic">
-            *
-          </span>
-        </span>
-        {lettersAfter.map((letter, i) => (
-          <span
-            key={i}
-            className="intro-char inline-block"
-            style={{ animationDelay: `${(letters.length + 1 + i) * 90}ms` }}
-          >
-            {letter}
-          </span>
-        ))}
-      </div>
-
-      <div className="intro-fade flex items-end justify-between text-[11px] tracking-[0.35em] text-white/40">
-        <span>( SPACE and VISUAL )</span>
-        <span className="font-display text-5xl tabular-nums tracking-normal text-white md:text-7xl">
-          {String(count).padStart(3, "0")}
-        </span>
-      </div>
+      <p className="flex items-baseline text-[22vw] font-light leading-none md:text-[180px]">
+        <span className="intro-left inline-block">(</span>
+        <span className="intro-star inline-block px-[0.06em]">*</span>
+        <span className="intro-right inline-block">)</span>
+      </p>
+      <p className="intro-name mt-8 text-[13px] font-semibold tracking-[0.3em]">
+        {site.name}
+      </p>
     </div>
   );
 }

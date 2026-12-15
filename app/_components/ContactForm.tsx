@@ -9,7 +9,7 @@ import { site } from "@/data/site";
 const fields = [
   { name: "name", label: "Name", type: "text", required: false, autoComplete: "name" },
   { name: "email", label: "E-mail", type: "email", required: true, autoComplete: "email" },
-  { name: "phone", label: "Phone Number", type: "tel", required: true, autoComplete: "tel" },
+  { name: "phone", label: "Phone", type: "tel", required: true, autoComplete: "tel" },
 ] as const;
 
 export default function ContactForm() {
@@ -33,7 +33,7 @@ export default function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-8">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-6 text-[14px]">
       {fields.map((field) => (
         <label key={field.name} className="block">
           <FieldLabel text={field.label} required={field.required} />
@@ -42,27 +42,27 @@ export default function ContactForm() {
             type={field.type}
             required={field.required}
             autoComplete={field.autoComplete}
-            className="w-full border-b border-white/20 bg-transparent py-3 text-base outline-none transition-colors focus:border-white"
+            className="w-full border-b border-line bg-transparent py-2.5 outline-none transition-colors focus:border-ink"
           />
         </label>
       ))}
 
       <label className="block">
-        <FieldLabel text="Content" required />
+        <FieldLabel text="Message" required />
         <textarea
           name="message"
           required
           rows={5}
           placeholder="공간 유형, 위치·면적, 희망 일정, 예산 범위 등을 적어주세요."
-          className="w-full resize-y border-b border-white/20 bg-transparent py-3 text-base leading-7 outline-none transition-colors placeholder:text-white/30 focus:border-white"
+          className="w-full resize-y border-b border-line bg-transparent py-2.5 leading-7 outline-none transition-colors placeholder:text-mute/70 focus:border-ink"
         />
       </label>
 
       <button
         type="submit"
-        className="mt-2 bg-white py-5 text-xs font-medium tracking-[0.25em] text-ink transition-opacity hover:opacity-80"
+        className="mt-2 self-start border border-ink px-6 py-3 text-[13px] transition-colors hover:bg-ink hover:text-paper"
       >
-        SUBMIT
+        Send inquiry →
       </button>
     </form>
   );
@@ -70,9 +70,9 @@ export default function ContactForm() {
 
 function FieldLabel({ text, required }: { text: string; required?: boolean }) {
   return (
-    <span className="flex items-center gap-2 text-[11px] tracking-[0.3em] text-white/50">
-      {text.toUpperCase()}
-      {required && <span className="h-1 w-1 bg-white" aria-label="필수" />}
+    <span className="text-[13px] text-mute">
+      {text}
+      {required && <span aria-label="필수"> *</span>}
     </span>
   );
 }

@@ -1,7 +1,7 @@
 // 사이트 전체에서 쓰는 회사 정보예요. 연락처가 바뀌면 여기만 고치면 됩니다.
 export const site = {
   name: "STUDIO TAMA",
-  tagline: "a flash of creativity",
+  tagline: "Space and Visual",
   email: "info@tama.kr",
   instagram: {
     handle: "@studiotama.kr",
@@ -9,6 +9,28 @@ export const site = {
   },
   location: "Seoul, Korea",
 };
+
+// 스튜디오 소개 글이에요. (2026 Portfolio 2쪽)
+export const statement = {
+  headline:
+    "스튜디오 타마는 강렬한 비주얼과 공간의 언어를 통해 개념을 드러내는 작업을 합니다.",
+  ko: [
+    "형태와 감각의 경계를 탐구하며, 은유적으로 형성된 관계와 명확한 상징이 함께 작동하는 공간을 만듭니다.",
+    "보이지 않는 개념을 구조, 동선, 재료와 빛으로 구체화하는 것이 우리의 방식입니다. 구조와 표면, 빛과 그림자가 만들어내는 긴장 속에서 시각적 인상과 미묘한 감정을 조율하며, 공간을 경험하고 해석할 수 있는 하나의 장으로 확장합니다.",
+  ],
+  en: [
+    "Studio TAMA works with bold visuals and spatial language to reveal underlying concepts. Exploring the boundary between form and perception, we create spaces where metaphorically formed relationships and clear symbols operate together.",
+    "Our approach is to materialize invisible concepts through structure, circulation, materials, and light. Within the tension created by structure and surface, light and shadow, we calibrate visual impact and subtle emotions, expanding space into a field to be experienced and interpreted.",
+  ],
+};
+
+// 작업 방식의 네 가지 재료예요. (소개 글의 "구조, 동선, 재료와 빛")
+export const elements = [
+  { title: "Structure", ko: "구조" },
+  { title: "Circulation", ko: "동선" },
+  { title: "Material", ko: "재료" },
+  { title: "Light", ko: "빛" },
+];
 
 export const services = [
   {
@@ -18,16 +40,16 @@ export const services = [
       "브랜드의 첫인상이 되는 매장을 동선, 집기, 조명까지 하나의 흐름으로 설계합니다.",
   },
   {
-    title: "F&B Space",
-    ko: "카페 · 베이커리 · 레스토랑",
-    description:
-      "머무는 시간과 운영 동선을 함께 고려해 편안하고 오래 기억되는 공간을 만듭니다.",
-  },
-  {
     title: "Pop-up & Exhibition",
     ko: "팝업 · 전시 공간",
     description:
       "짧은 기간 안에 강한 인상을 남기는 팝업 스토어와 전시 공간을 기획합니다.",
+  },
+  {
+    title: "F&B Space",
+    ko: "카페 · 베이커리 · 레스토랑",
+    description:
+      "머무는 시간과 운영 동선을 함께 고려해 편안하고 오래 기억되는 공간을 만듭니다.",
   },
   {
     title: "Space Branding",

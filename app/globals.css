@@ -1,52 +1,58 @@
 @import "tailwindcss";
 
 :root {
-  /* 사이트 기본: 검정 배경 + 흰 글자 */
-  --background: #000000;
-  --foreground: #ffffff;
+  /* 밝은 종이 같은 바탕 + 짙은 먹색 글자 */
+  --paper: #ffffff;
+  --ink: #141414;
+  --mute: #8a8a87;
+  --line: #e6e6e3;
+  --tint: #f2f2ef;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-ink: #000000;
-  /* 글씨체: 영어는 Cormorant Garamond, 한글은 Pretendard로 통일
-     (Cormorant에는 한글이 없어서 한글 글자는 자동으로 Pretendard로 표시돼요) */
-  --font-serif: var(--font-cormorant), "Pretendard Variable", sans-serif;
-  --font-display: var(--font-cormorant), "Pretendard Variable", sans-serif;
-  /* 인트로의 TA(m*)A 글자 전용 */
-  --font-logo: var(--font-geist), sans-serif;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-tint: var(--tint);
+  /* 글씨체: 한글·영어 모두 Pretendard 하나로 통일 */
+  --font-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, sans-serif;
 }
 
 html {
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4rem;
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--paper);
+  color: var(--ink);
   /* 한글이 단어 중간에서 줄바꿈되지 않게 */
   word-break: keep-all;
-  /* Cormorant(영어)는 같은 크기에서 작아 보여서, 한글과 크기감을 맞춤 */
-  font-size-adjust: 0.5;
-}
-
-/* 큰 제목은 디자인한 크기 그대로 */
-.font-display {
-  font-size-adjust: none;
+  letter-spacing: -0.005em;
 }
 
 ::selection {
-  background: #ffffff;
-  color: #000000;
+  background: var(--ink);
+  color: var(--paper);
 }
 
-/* ---------- 첫 화면 등장 애니메이션 ---------- */
+/* ---------- ( * ) 로고 마크 ---------- */
+
+/* 괄호 사이에서 별이 살짝 위로 떠 있어요 (포트폴리오 표지의 로고 모양) */
+.mark-star {
+  display: inline-block;
+  transform: translateY(-0.32em) scale(0.82);
+  margin: 0 0.08em;
+}
+
+/* ---------- 등장 효과 ---------- */
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -55,17 +61,25 @@ body {
 }
 
 .rise {
-  animation: rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: rise 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-/* ---------- 메인 인트로 (app/_components/Intro.tsx) ---------- */
+/* 스크롤하면 아래에서 올라오는 효과 (지원하는 브라우저에서만) */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 30%;
+  }
+}
 
-/* 인트로가 끝났으면 숨김 */
+/* ---------- 첫 방문 인트로 (app/_components/Intro.tsx) ---------- */
+
 html[data-intro="done"] .intro-overlay {
   display: none;
 }
 
-/* 인트로 재생 중에는 스크롤을 막고, 첫 화면 글자 애니메이션은 인트로가 걷힐 때 시작 */
+/* 인트로 재생 중에는 스크롤을 막고, 첫 화면 효과는 인트로가 걷힐 때 시작 */
 html[data-intro="playing"] {
   overflow: hidden;
 }
@@ -73,66 +87,38 @@ html[data-intro="playing"] .rise {
   animation-play-state: paused;
 }
 
-/* 글자가 흐릿하게 아래에서 떠오름 */
-@keyframes intro-char {
+/* 양쪽 괄호가 멀리서 가운데로 모여 공간을 감싸요 */
+@keyframes intro-left {
   from {
     opacity: 0;
-    transform: translateY(0.35em);
-    filter: blur(14px);
+    transform: translateX(-28vw);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: blur(0);
   }
 }
-.intro-char {
-  animation: intro-char 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+@keyframes intro-right {
+  from {
+    opacity: 0;
+    transform: translateX(28vw);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
-
-/* 별(*)이 빙글 돌며 내려앉고, 빛이 번쩍 */
+/* 별이 빙글 돌며 괄호 사이에 내려앉아요 */
 @keyframes intro-star {
-  0% {
-    opacity: 0;
-    transform: translateY(-1.6em) rotate(-300deg) scale(0.4);
-  }
-  70% {
-    opacity: 1;
-    transform: translateY(0.06em) rotate(12deg) scale(1.15);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes intro-glow {
-  30% {
-    text-shadow:
-      0 0 0.3em #fff,
-      0 0 0.9em #fff;
-  }
-}
-.intro-star {
-  animation:
-    intro-star 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 650ms both,
-    intro-glow 900ms ease-out 1300ms both;
-}
-
-@keyframes intro-flash {
   from {
     opacity: 0;
-  }
-  15% {
-    opacity: 0.14;
+    transform: translateY(-1.2em) rotate(-180deg) scale(0.5);
   }
   to {
-    opacity: 0;
+    opacity: 1;
+    transform: translateY(-0.32em) scale(0.82);
   }
 }
-.intro-flash {
-  animation: intro-flash 800ms ease-out 1300ms both;
-}
-
 @keyframes intro-fade {
   from {
     opacity: 0;
@@ -141,41 +127,27 @@ html[data-intro="playing"] .rise {
     opacity: 1;
   }
 }
-.intro-fade {
-  animation: intro-fade 800ms ease 300ms both;
-}
-
-/* 끝날 때: 로고는 위로 사라지고, 검은 화면이 커튼처럼 위로 걷힘 */
-@keyframes intro-curtain {
-  from {
-    clip-path: inset(0 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 100% 0);
-  }
-}
-.intro-leave {
-  animation: intro-curtain 1000ms cubic-bezier(0.76, 0, 0.24, 1) both;
-}
-
-@keyframes intro-logo-out {
+@keyframes intro-out {
   to {
     opacity: 0;
-    transform: translateY(-0.15em);
+    visibility: hidden;
   }
 }
-.intro-leave .intro-logo {
-  animation: intro-logo-out 600ms cubic-bezier(0.76, 0, 0.24, 1) both;
+
+.intro-left {
+  animation: intro-left 1100ms cubic-bezier(0.7, 0, 0.2, 1) both;
 }
-
-/* ---------- 스크롤하면 아래에서 올라오는 효과 (지원하는 브라우저에서만) ---------- */
-
-@supports (animation-timeline: view()) {
-  .reveal {
-    animation: rise linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 35%;
-  }
+.intro-right {
+  animation: intro-right 1100ms cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+.intro-star {
+  animation: intro-star 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 900ms both;
+}
+.intro-name {
+  animation: intro-fade 600ms ease 1300ms both;
+}
+.intro-leave {
+  animation: intro-out 700ms ease both;
 }
 
 /* ---------- 페이지 전환 ---------- */
@@ -197,13 +169,13 @@ html[data-intro="playing"] .rise {
 
 /* 나가는 페이지는 빠르게 사라지고, 들어오는 페이지는 살짝 올라오며 나타남 */
 ::view-transition-old(.page-exit) {
-  animation: 180ms ease-in both fade-out;
+  animation: 160ms ease-in both fade-out;
 }
 ::view-transition-new(.page-enter) {
-  animation: 500ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both rise-in;
+  animation: 450ms cubic-bezier(0.2, 0.7, 0.2, 1) 100ms both rise-in;
 }
 
-/* 프로젝트 카드 이미지 → 상세 페이지 대표 이미지로 이어지는 효과 */
+/* 프로젝트 카드 사진 → 상세 페이지 대표 사진으로 이어지는 효과 */
 ::view-transition-group(.project-morph) {
   animation-duration: 550ms;
   animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -218,7 +190,7 @@ html[data-intro="playing"] .rise {
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;

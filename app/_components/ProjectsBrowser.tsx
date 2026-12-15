@@ -1,130 +1,186 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { categories, projects, years } from "@/data/projects";
+import { useState } from "react";
+import {
+  categories,
+  type Project,
+  projects,
+  projectYear,
+} from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 
-// 주소의 ?category=retail, ?year=2025 값을 브라우저에서 읽어 목록을 거릅니다.
+// 주소의 ?category=retail, ?view=index 값을 브라우저에서 읽어 목록을 보여줍니다.
 // (GitHub Pages처럼 서버가 없는 곳에서도 동작하게 하려고 브라우저에서 처리해요)
 export default function ProjectsBrowser() {
   const params = useSearchParams();
   return (
     <ProjectsView
       category={params.get("category") ?? undefined}
-      year={params.get("year") ?? undefined}
+      view={params.get("view") ?? undefined}
     />
   );
 }
 
-// 분류와 연도를 함께 담은 주소를 만들어요. 예) /projects?category=retail&year=2025
-function filterHref(category?: string, year?: string) {
+// 분류와 보기 방식을 함께 담은 주소를 만들어요. 예) /projects?category=retail&view=index
+function filterHref(category?: string, view?: string) {
   const params = new URLSearchParams();
   if (category) params.set("category", category);
-  if (year) params.set("year", year);
+  if (view) params.set("view", view);
   const query = params.toString();
   return query ? `/projects?${query}` : "/projects";
 }
 
 export function ProjectsView({
   category,
-  year,
+  view,
 }: {
   category?: string;
-  year?: string;
+  view?: string;
 }) {
   const active = categories.find((item) => item.slug === category);
-  const activeYear = years.find((item) => item === year);
-
-  const inCategory = (label?: string) =>
-    projects.filter((project) => !label || project.category === label);
-  const inYear = (value?: string) =>
-    projects.filter((project) => !value || project.year === value);
-
-  const list = inCategory(active?.label).filter(
-    (project) => !activeYear || project.year === activeYear,
+  const indexView = view === "index" ? "index" : undefined;
+  const list = projects.filter(
+    (project) => !active || project.category === active.label,
   );
 
-  const categoryTabs = [
-    {
-      label: "All",
-      href: filterHref(undefined, activeYear),
-      count: inYear(activeYear).length,
-      current: !active,
-    },
+  const tabs = [
+    { label: "All", slug: undefined, count: projects.length },
     ...categories.map((item) => ({
       label: item.label,
-      href: filterHref(item.slug, activeYear),
-      count: inYear(activeYear).filter((p) => p.category === item.label)
-        .length,
-      current: active?.slug === item.slug,
-    })),
-  ];
-
-  const yearTabs = [
-    {
-      label: "All Years",
-      href: filterHref(active?.slug, undefined),
-      count: inCategory(active?.label).length,
-      current: !activeYear,
-    },
-    ...years.map((value) => ({
-      label: value,
-      href: filterHref(active?.slug, value),
-      count: inCategory(active?.label).filter((p) => p.year === value).length,
-      current: activeYear === value,
+      slug: item.slug,
+      count: projects.filter((p) => p.category === item.label).length,
     })),
   ];
 
   return (
     <>
-      <div className="rise mb-16 flex flex-col border-b border-white/10 [animation-delay:300ms] md:flex-row md:justify-between">
-        <FilterTabs tabs={categoryTabs} />
-        <FilterTabs tabs={yearTabs} />
+      <div className="rise mb-8 flex items-baseline justify-between gap-6 border-y border-line py-3 text-[13px] [animation-delay:150ms]">
+        <nav className="flex gap-5">
+          {tabs.map((tab) => {
+            const current = tab.slug === active?.slug;
+            return (
+              <Link
+                key={tab.label}
+                href={filterHref(tab.slug, indexView)}
+                scroll={false}
+                className={current ? "text-ink" : "text-mute hover:text-ink"}
+              >
+                {tab.label}
+                <span className="ml-1 tabular-nums text-mute">({tab.count})</span>
+              </Link>
+            );
+          })}
+        </nav>
+        <nav className="flex gap-4">
+          {[
+            { label: "Grid", value: undefined },
+            { label: "Index", value: "index" },
+          ].map((option) => (
+            <Link
+              key={option.label}
+              href={filterHref(active?.slug, option.value)}
+              scroll={false}
+              className={
+                indexView === option.value
+                  ? "text-ink"
+                  : "text-mute hover:text-ink"
+              }
+            >
+              {indexView === option.value ? `(${option.label})` : option.label}
+            </Link>
+          ))}
+        </nav>
       </div>
 
-      {list.length > 0 ? (
-        <div className="grid gap-x-8 gap-y-20 md:grid-cols-3">
+      {indexView ? (
+        <ProjectIndex list={list} />
+      ) : (
+        <div className="grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((project) => (
             <div key={project.slug} className="reveal">
               <ProjectCard
                 project={project}
-                index={projects.indexOf(project)}
+                number={projects.indexOf(project) + 1}
               />
             </div>
           ))}
         </div>
-      ) : (
-        <p className="py-20 text-sm text-white/50">
-          해당하는 프로젝트가 없어요.
-        </p>
       )}
     </>
   );
 }
 
-function FilterTabs({
-  tabs,
-}: {
-  tabs: { label: string; href: string; count: number; current: boolean }[];
-}) {
+// 목록(Index) 보기: 표처럼 한 줄에 하나씩. 큰 화면에서는 마우스를 올린 프로젝트 사진이 오른쪽에 보여요.
+function ProjectIndex({ list }: { list: Project[] }) {
+  const [hovered, setHovered] = useState<Project | undefined>(list[0]);
+
   return (
-    <nav className="flex gap-8">
-      {tabs.map((tab) => (
-        <Link
-          key={tab.href}
-          href={tab.href}
-          scroll={false}
-          className={`-mb-px flex items-center gap-2.5 border-b py-4 text-xs tracking-[0.25em] transition-colors ${
-            tab.current
-              ? "border-white text-white"
-              : "border-transparent text-white/40 hover:text-white"
-          }`}
-        >
-          {tab.label.toUpperCase()}
-          <sup className="text-[10px] tracking-normal">{tab.count}</sup>
-        </Link>
-      ))}
-    </nav>
+    <div className="grid gap-5 lg:grid-cols-12">
+      <div className="lg:col-span-8">
+        <div className="grid grid-cols-[2.25rem_1fr_auto] gap-x-3 border-b border-line pb-2 text-[12px] text-mute md:grid-cols-[2.25rem_2fr_1.2fr_1.2fr_3rem]">
+          <span>No.</span>
+          <span>Project</span>
+          <span className="hidden md:block">Type</span>
+          <span className="hidden md:block">Location</span>
+          <span className="text-right">Year</span>
+        </div>
+        {list.map((project) => (
+          <Link
+            key={project.slug}
+            href={`/projects/${project.slug}`}
+            onMouseEnter={() => setHovered(project)}
+            onFocus={() => setHovered(project)}
+            className="group grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-x-3 border-b border-line py-3.5 text-[13px] transition-colors md:grid-cols-[2.25rem_2fr_1.2fr_1.2fr_3rem]"
+          >
+            <span className="tabular-nums text-mute">
+              {String(projects.indexOf(project) + 1).padStart(2, "0")}
+            </span>
+            <span className="min-w-0">
+              <span className="font-medium">
+                <span className="inline-block w-0 overflow-hidden align-bottom transition-all duration-300 group-hover:mr-1 group-hover:w-[0.6em]">
+                  *
+                </span>
+                {project.name}
+              </span>
+              <span className="ml-2 text-mute">{project.place}</span>
+            </span>
+            <span className="hidden text-mute md:block">{project.type}</span>
+            <span className="hidden text-mute md:block">
+              {project.location ?? "—"}
+            </span>
+            <span className="text-right tabular-nums text-mute">
+              {projectYear(project)}
+            </span>
+          </Link>
+        ))}
+      </div>
+
+      <div className="hidden lg:col-span-4 lg:block">
+        <div className="sticky top-20">
+          <div className="relative aspect-[3/4] overflow-hidden bg-tint">
+            {list.map((project) => (
+              <Image
+                key={project.slug}
+                src={project.cover.src}
+                alt=""
+                fill
+                sizes="33vw"
+                className={`object-cover transition-opacity duration-500 ${
+                  project === hovered ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            ))}
+          </div>
+          {hovered && (
+            <p className="mt-3 text-[13px] text-mute">
+              {hovered.type} · {hovered.area ?? hovered.location ?? hovered.date}
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
   );
 }

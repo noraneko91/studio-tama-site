@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Footer from "./_components/Footer";
 import Header from "./_components/Header";
 import { INTRO_KEY } from "./_components/introKey";
-import { cormorant, logoSans } from "./fonts";
-// 한글 글씨체 Pretendard: 화면에 필요한 글자만 나눠서 불러오는 버전
+// 글씨체 Pretendard: 화면에 필요한 글자만 나눠서 불러오는 버전
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s — STUDIO TAMA",
   },
   description:
-    "STUDIO TAMA는 서울을 기반으로 리테일, F&B 등 상업 공간을 디자인하는 공간 디자인 스튜디오입니다.",
+    "스튜디오 타마는 강렬한 비주얼과 공간의 언어를 통해 개념을 드러내는 서울의 공간 디자인 스튜디오입니다.",
 };
 
 // 화면이 그려지기 전에 실행돼서, 인트로를 이미 봤으면 바로 숨깁니다. (Intro.tsx 참고)
@@ -27,18 +26,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="ko"
-      className={`${cormorant.variable} ${logoSans.variable} h-full antialiased`}
-      suppressHydrationWarning
-    >
+    <html lang="ko" className="h-full antialiased" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <noscript>
           <style>{`.intro-overlay{display:none}`}</style>
         </noscript>
       </head>
-      <body className="flex min-h-full flex-col pt-20 font-serif text-white">
+      <body className="flex min-h-full flex-col bg-paper pt-14 font-sans text-ink">
         <Header />
         {children}
         <Footer />

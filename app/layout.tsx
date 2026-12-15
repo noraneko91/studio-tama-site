@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Footer from "./_components/Footer";
 import Header from "./_components/Header";
+import SpaceBackdrop from "./_components/SpaceBackdrop";
 import { INTRO_KEY } from "./_components/introKey";
 // 글씨체 Pretendard: 화면에 필요한 글자만 나눠서 불러오는 버전
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
@@ -34,6 +35,7 @@ export default function RootLayout({
         </noscript>
       </head>
       <body className="flex min-h-full flex-col bg-paper pt-16 font-sans md:pt-20 text-ink">
+        <SpaceBackdrop />
         <Header />
         {children}
         <Footer />

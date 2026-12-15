@@ -20,14 +20,14 @@ export default function ProjectCard({
             src={project.cover.src}
             alt={`${project.name} ${project.place}`}
             fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 33vw, 50vw"
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
         </div>
       </ViewTransition>
 
-      <div className="mt-3 grid grid-cols-[2.25rem_1fr_auto] gap-x-2 text-[13px] leading-5">
-        <span className="tabular-nums text-mute">
+      <div className="mt-2.5 grid grid-cols-[1fr_auto] gap-x-2 text-[12px] leading-5 sm:mt-3 sm:grid-cols-[2.25rem_1fr_auto] sm:text-[13px]">
+        <span className="hidden tabular-nums text-mute sm:block">
           {String(number).padStart(2, "0")}
         </span>
         <span className="min-w-0">

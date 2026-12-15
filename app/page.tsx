@@ -88,7 +88,7 @@ export default function Home() {
             View all <span className="text-mute">({projects.length})</span> →
           </Link>
         </div>
-        <div className="grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-5 md:gap-y-12 lg:grid-cols-3">
           {featured.map((project, index) => (
             <div key={project.slug} className="reveal">
               <ProjectCard project={project} number={index + 1} />

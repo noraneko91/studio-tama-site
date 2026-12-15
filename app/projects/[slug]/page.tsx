@@ -5,9 +5,9 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { getProject, projects } from "@/data/projects";
 import { pressFor } from "@/data/press";
-import ImageRows from "../../_components/ImageRows";
 import Label from "../../_components/Label";
 import Mark from "../../_components/Mark";
+import ProjectSections from "../../_components/ProjectSections";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -49,9 +49,6 @@ export default async function ProjectPage({ params }: Props) {
     { label: "Floor Area", value: project.area },
     { label: "Photo", value: project.photo },
   ].filter((detail) => detail.value);
-
-  // 제목이 있는 묶음에만 (01), (02)처럼 번호를 붙여요.
-  let chapter = 0;
 
   return (
     <main className="flex-1">
@@ -122,38 +119,9 @@ export default async function ProjectPage({ params }: Props) {
         </section>
       )}
 
-      {/* 공간별 설명과 사진 */}
-      <div className="flex flex-col gap-20 px-5 pb-24 md:gap-28 md:px-8 md:pb-32">
-        {project.sections.map((section, i) => {
-          const number = section.title ? ++chapter : 0;
-          return (
-            <section key={section.title ?? `photos-${i}`}>
-              {section.title && (
-                <div className="mb-6 grid gap-3 border-t border-line pt-4 md:mb-8 md:grid-cols-12 md:gap-5">
-                  <p className="text-[13px] tabular-nums text-mute md:col-span-3">
-                    ({String(number).padStart(2, "0")})
-                  </p>
-                  <div className="max-w-2xl md:col-span-9">
-                    <h3 className="text-[18px] font-medium tracking-[-0.01em] md:text-[20px]">
-                      {section.title}
-                    </h3>
-                    {section.text && (
-                      <p className="mt-3 text-[14px] leading-7 text-ink/75">
-                        {section.text}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              )}
-              {/* 큰 화면에서는 사진을 글과 같은 칸(오른쪽 9칸)에 맞춰 정돈해요 */}
-              <div className="lg:grid lg:grid-cols-12 lg:gap-5">
-                <div className="lg:col-span-9 lg:col-start-4">
-                  <ImageRows images={section.images} alt={alt} />
-                </div>
-              </div>
-            </section>
-          );
-        })}
+      {/* 공간별 설명과 사진: 가로로 넘겨 보고, 누르면 크게 봐요 */}
+      <div className="px-5 pb-24 md:px-8 md:pb-32">
+        <ProjectSections sections={project.sections} alt={alt} />
       </div>
 
       {/* 이 프로젝트의 언론 보도 */}

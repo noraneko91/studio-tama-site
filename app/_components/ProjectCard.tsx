@@ -8,19 +8,30 @@ import { type Project, projectYear } from "@/data/projects";
 export default function ProjectCard({
   project,
   number,
+  compact = false,
 }: {
   project: Project;
   number: number;
+  /** 목록 페이지처럼 여러 개를 촘촘히 보여줄 때: 사진 비율을 낮춰요 */
+  compact?: boolean;
 }) {
   return (
     <Link href={`/projects/${project.slug}`} className="group block">
       <ViewTransition name={`project-${project.slug}`} share="project-morph">
-        <div className="relative aspect-[3/4] overflow-hidden rounded-soft bg-tint">
+        <div
+          className={`relative overflow-hidden rounded-soft bg-tint ${
+            compact ? "aspect-square sm:aspect-[4/5]" : "aspect-[3/4]"
+          }`}
+        >
           <Image
             src={project.cover.src}
             alt={`${project.name} ${project.place}`}
             fill
-            sizes="(min-width: 1024px) 33vw, 50vw"
+            sizes={
+              compact
+                ? "(min-width: 1536px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                : "(min-width: 1024px) 33vw, 50vw"
+            }
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
         </div>

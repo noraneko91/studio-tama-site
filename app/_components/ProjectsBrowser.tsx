@@ -98,12 +98,13 @@ export function ProjectsView({
       {indexView ? (
         <ProjectIndex list={list} />
       ) : (
-        <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-5 md:gap-y-12 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 md:gap-x-5 md:gap-y-10 lg:grid-cols-4 2xl:grid-cols-5">
           {list.map((project) => (
             <div key={project.slug} className="reveal">
               <ProjectCard
                 project={project}
                 number={projects.indexOf(project) + 1}
+                compact
               />
             </div>
           ))}

@@ -19,7 +19,7 @@ const NEAR = 1.2;
 const FAR = 34;
 const BAY = 3.2; // 기둥 간격
 const SPEED = 0.45; // 앞으로 다가오는 속도
-const STRENGTH = 0.7; // 선 진하기 (1이면 기본, 낮출수록 흐려져요)
+const STRENGTH = 1.5; // 선 진하기 (1이면 기본, 낮출수록 흐려져요)
 
 export default function SpaceBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -67,8 +67,8 @@ export default function SpaceBackdrop() {
       const ly = eased.y * height;
       const radius = Math.max(width, height) * 0.45;
       const glow = ctx.createRadialGradient(lx, ly, 0, lx, ly, radius);
-      glow.addColorStop(0, `rgba(${LIGHT}, 0.32)`);
-      glow.addColorStop(0.5, `rgba(${LIGHT}, 0.1)`);
+      glow.addColorStop(0, `rgba(${LIGHT}, 0.5)`);
+      glow.addColorStop(0.5, `rgba(${LIGHT}, 0.18)`);
       glow.addColorStop(1, `rgba(${LIGHT}, 0)`);
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);

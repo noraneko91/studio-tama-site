@@ -60,7 +60,7 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="group mt-2 inline-flex items-baseline gap-1.5 self-start rounded-[10px] border border-ink px-7 py-3 text-[15px] transition-colors hover:bg-ink hover:text-paper"
+        className="group mt-2 inline-flex items-baseline gap-1.5 self-start border border-ink px-7 py-3 text-[15px] transition-colors hover:bg-ink hover:text-paper"
       >
         Send inquiry
         <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">

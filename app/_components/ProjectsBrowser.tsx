@@ -57,7 +57,7 @@ export function ProjectsView({
 
   return (
     <>
-      <div className="rise mb-8 flex items-baseline justify-between gap-6 border-y border-line py-3 text-[15px] [animation-delay:150ms]">
+      <div className="rise mb-8 flex items-baseline justify-between gap-6 py-3 text-[15px] [animation-delay:150ms]">
         <nav className="flex gap-5">
           {tabs.map((tab) => {
             const current = tab.slug === active?.slug;
@@ -98,12 +98,11 @@ export function ProjectsView({
       {indexView ? (
         <ProjectIndex list={list} />
       ) : (
-        <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 md:gap-x-5 md:gap-y-10 lg:grid-cols-4 2xl:grid-cols-5">
+        <div className="grid grid-cols-2 gap-x-2.5 gap-y-7 sm:grid-cols-3 md:gap-y-9 lg:grid-cols-4 2xl:grid-cols-5">
           {list.map((project) => (
             <div key={project.slug} className="reveal">
               <ProjectCard
                 project={project}
-                number={projects.indexOf(project) + 1}
                 compact
               />
             </div>

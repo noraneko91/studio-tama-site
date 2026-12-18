@@ -56,16 +56,16 @@ export default function Home() {
 
       {/* 최근 프로젝트 */}
       <section className="px-5 pb-28 pt-20 md:px-8 md:pb-40 md:pt-28">
-        <div className="mb-6 flex items-baseline justify-between border-b border-line pb-3">
+        <div className="mb-5 flex items-baseline justify-between">
           <Label>Selected Projects</Label>
           <ArrowLink href="/projects">
             View all <span className="text-mute">({projects.length})</span>
           </ArrowLink>
         </div>
-        <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-5 md:gap-y-12 lg:grid-cols-3">
-          {featured.map((project, index) => (
+        <div className="grid grid-cols-2 gap-x-2.5 gap-y-8 md:gap-y-10 lg:grid-cols-3">
+          {featured.map((project) => (
             <div key={project.slug} className="reveal">
-              <ProjectCard project={project} number={index + 1} />
+              <ProjectCard project={project} />
             </div>
           ))}
         </div>

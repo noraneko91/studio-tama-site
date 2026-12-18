@@ -21,7 +21,7 @@ export default function Header() {
     pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="site-header fixed left-0 top-0 z-50 w-full bg-paper/90 backdrop-blur-md">
+    <header className="site-header fixed left-0 top-0 z-50 w-full bg-paper">
       <div className="flex h-16 items-center justify-between px-5 md:h-20 md:px-8">
         <Link
           href="/"

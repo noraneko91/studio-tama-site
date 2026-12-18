@@ -268,7 +268,7 @@ function Lightbox({
       const sy = rect.height / box.height;
       return {
         transform: `translate(${rect.left - box.left}px, ${rect.top - box.top}px) scale(${sx}, ${sy})`,
-        borderRadius: `${14 / sx}px / ${14 / sy}px`,
+        borderRadius: "0px",
       };
     },
     [box.left, box.top, box.width, box.height],
@@ -288,7 +288,7 @@ function Lightbox({
     });
     if (origin) {
       frame.current?.animate(
-        [transformFrom(origin), { transform: "none", borderRadius: "14px" }],
+        [transformFrom(origin), { transform: "none", borderRadius: "0px" }],
         { duration: OPEN_MS, easing: EASE },
       );
     }
@@ -334,7 +334,7 @@ function Lightbox({
     });
     const animation = frame.current?.animate(
       visible
-        ? [{ transform: "none", borderRadius: "14px" }, transformFrom(rect)]
+        ? [{ transform: "none", borderRadius: "0px" }, transformFrom(rect)]
         : [
             { transform: "none", opacity: 1 },
             { transform: "scale(0.94)", opacity: 0 },

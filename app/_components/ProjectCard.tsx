@@ -30,8 +30,15 @@ export default function ProjectCard({
                 ? "(min-width: 1536px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
                 : "(min-width: 1024px) 33vw, 50vw"
             }
-            className="object-cover transition-opacity duration-500 group-hover:opacity-85"
+            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
           />
+          {/* 마우스를 올리면: 사진이 살짝 다가오고, 아래에 공간 종류가 떠올라요 */}
+          <div className="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-black/55 via-black/0 to-black/0 p-3 text-[13px] text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100 sm:p-4 sm:text-[14px]">
+            <span className="flex w-full translate-y-2 items-baseline justify-between gap-3 transition-transform duration-500 ease-out group-hover:translate-y-0">
+              <span className="truncate">{project.type}</span>
+              <span className="shrink-0">View →</span>
+            </span>
+          </div>
         </div>
       </ViewTransition>
 

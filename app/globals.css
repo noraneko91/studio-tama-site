@@ -202,3 +202,13 @@ html[data-intro="playing"] .rise {
     padding-inline: 2rem;
   }
 }
+
+/* 프로젝트 그리드: 한 카드에 마우스를 올리면 나머지는 옅어져서 그 카드가 돋보여요 */
+@media (hover: hover) {
+  .card-grid > * > a {
+    transition: opacity 400ms ease;
+  }
+  .card-grid:has(a:hover) > *:not(:has(a:hover)) > a {
+    opacity: 0.35;
+  }
+}

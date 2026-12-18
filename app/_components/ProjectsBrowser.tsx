@@ -98,7 +98,7 @@ export function ProjectsView({
       {indexView ? (
         <ProjectIndex list={list} />
       ) : (
-        <div className="grid grid-cols-2 gap-x-2.5 gap-y-7 sm:grid-cols-3 md:gap-y-9 lg:grid-cols-4 2xl:grid-cols-5">
+        <div className="card-grid grid grid-cols-2 gap-x-2.5 gap-y-7 sm:grid-cols-3 md:gap-y-9 lg:grid-cols-4 2xl:grid-cols-5">
           {list.map((project) => (
             <div key={project.slug} className="reveal">
               <ProjectCard

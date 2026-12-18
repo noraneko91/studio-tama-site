@@ -247,7 +247,9 @@ function Lightbox({
   const { image, caption } = photos[index];
 
   // 화면 안에서 사진이 놓일 자리 (비율 유지, 가운데)
-  const padX = viewport.width >= 768 ? 80 : 20;
+  // 넓은 화면에서도 다른 페이지와 같은 폭(1280px) 안에 놓여요
+  const side = Math.max(0, (viewport.width - 1280) / 2);
+  const padX = viewport.width >= 768 ? side + 88 : 20;
   const availW = viewport.width - padX * 2;
   const availH = viewport.height - HEAD - FOOT;
   const fit = Math.min(availW / image.width, availH / image.height);
@@ -424,7 +426,7 @@ function Lightbox({
 
       <div ref={chrome}>
         <div
-          className="absolute inset-x-0 top-0 flex items-center justify-between px-5 md:px-8"
+          className="wrap absolute inset-x-0 top-0 flex items-center justify-between"
           style={{ height: HEAD }}
           onClick={(event) => event.stopPropagation()}
         >
@@ -436,23 +438,25 @@ function Lightbox({
             (Close)
           </button>
         </div>
-        <div className="absolute bottom-10 left-0 top-14 hidden w-20 items-center justify-center md:flex">
-          <ArrowButton
-            direction={-1}
-            onClick={(event) => {
-              event.stopPropagation();
-              go(-1);
-            }}
-          />
-        </div>
-        <div className="absolute bottom-10 right-0 top-14 hidden w-20 items-center justify-center md:flex">
-          <ArrowButton
-            direction={1}
-            onClick={(event) => {
-              event.stopPropagation();
-              go(1);
-            }}
-          />
+        <div className="wrap pointer-events-none absolute inset-x-0 bottom-10 top-14 hidden items-center justify-between md:flex">
+          <span className="pointer-events-auto -ml-3">
+            <ArrowButton
+              direction={-1}
+              onClick={(event) => {
+                event.stopPropagation();
+                go(-1);
+              }}
+            />
+          </span>
+          <span className="pointer-events-auto -mr-3">
+            <ArrowButton
+              direction={1}
+              onClick={(event) => {
+                event.stopPropagation();
+                go(1);
+              }}
+            />
+          </span>
         </div>
       </div>
     </div>

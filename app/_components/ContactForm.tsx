@@ -8,8 +8,8 @@ import { site } from "@/data/site";
 
 const fields = [
   { name: "name", label: "Name", type: "text", required: false, autoComplete: "name" },
-  { name: "email", label: "E-mail", type: "email", required: true, autoComplete: "email" },
   { name: "phone", label: "Phone", type: "tel", required: true, autoComplete: "tel" },
+  { name: "email", label: "E-mail", type: "email", required: true, autoComplete: "email" },
 ] as const;
 
 export default function ContactForm() {
@@ -32,41 +32,47 @@ export default function ContactForm() {
     )}&body=${encodeURIComponent(body)}`;
   };
 
+  const box =
+    "mt-2 w-full border border-line bg-transparent px-4 py-3 outline-none transition-colors placeholder:text-mute/70 focus:border-ink";
+
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-6 text-[16px]">
+    <form onSubmit={handleSubmit} className="grid gap-5 text-[16px] sm:grid-cols-2">
       {fields.map((field) => (
-        <label key={field.name} className="block">
+        <label
+          key={field.name}
+          className={`block ${field.name === "email" ? "sm:col-span-2" : ""}`}
+        >
           <FieldLabel text={field.label} required={field.required} />
           <input
             name={field.name}
             type={field.type}
             required={field.required}
             autoComplete={field.autoComplete}
-            className="w-full border-b border-line bg-transparent py-2.5 outline-none transition-colors focus:border-ink"
+            className={box}
           />
         </label>
       ))}
 
-      <label className="block">
+      <label className="block sm:col-span-2">
         <FieldLabel text="Message" required />
         <textarea
           name="message"
           required
-          rows={5}
+          rows={6}
           placeholder="공간 유형, 위치·면적, 희망 일정, 예산 범위 등을 적어주세요."
-          className="w-full resize-y border-b border-line bg-transparent py-2.5 leading-7 outline-none transition-colors placeholder:text-mute/70 focus:border-ink"
+          className={`${box} resize-y leading-7`}
         />
       </label>
 
-      <button
-        type="submit"
-        className="group mt-2 inline-flex items-baseline gap-1.5 self-start border border-ink px-7 py-3 text-[15px] transition-colors hover:bg-ink hover:text-paper"
-      >
-        Send inquiry
-        <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
-          →
-        </span>
-      </button>
+      <div className="flex items-center justify-between gap-4 sm:col-span-2">
+        <span className="text-[13px] text-mute">* 필수 항목</span>
+        <button
+          type="submit"
+          className="bg-ink px-8 py-3.5 text-[15px] text-paper transition-opacity hover:opacity-80"
+        >
+          보내기
+        </button>
+      </div>
     </form>
   );
 }

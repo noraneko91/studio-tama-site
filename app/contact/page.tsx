@@ -1,57 +1,60 @@
 import type { Metadata } from "next";
 import { site } from "@/data/site";
 import ContactForm from "../_components/ContactForm";
-import Label from "../_components/Label";
 
 export const metadata: Metadata = {
   title: "Contact",
 };
 
+// 연락처 목록이에요. 순서를 바꾸거나 줄을 추가하면 그대로 화면에 반영돼요.
+const details = [
+  { label: "E-mail", value: site.email, href: `mailto:${site.email}` },
+  { label: "Instagram", value: site.instagram.handle, href: site.instagram.url },
+  { label: "Studio", value: site.location },
+];
+
 export default function ContactPage() {
   return (
     <main className="flex-1 px-5 pb-28 pt-12 md:px-8 md:pb-40 md:pt-20">
-      <h1 className="rise max-w-3xl text-[32px] font-semibold leading-[1.15] tracking-[-0.03em] md:text-[48px]">
-        공간에 대한 이야기를
-        <br />
-        들려주세요.
-      </h1>
+      <div className="mb-10 grid gap-4 md:mb-14 md:grid-cols-12 md:gap-5">
+        <h1 className="rise text-[32px] font-semibold tracking-[-0.03em] md:col-span-6 md:text-[48px]">
+          Contact
+        </h1>
+        <p className="rise max-w-md text-[16px] leading-[1.85] text-mute [animation-delay:100ms] md:col-span-6 md:self-end">
+          프로젝트 문의는 메일이나 아래 양식으로 보내주세요.
+          <br />
+          확인 후 연락드리겠습니다.
+        </p>
+      </div>
 
-      <div className="rise mt-16 grid gap-16 border-t border-line pt-8 [animation-delay:120ms] md:mt-24 md:grid-cols-12 md:gap-5">
-        <div className="flex flex-col gap-8 text-[16px] md:col-span-5">
-          <div>
-            <Label>E-mail</Label>
-            <a
-              href={`mailto:${site.email}`}
-              className="mt-2 inline-block text-[22px] font-semibold tracking-[-0.01em] hover:text-mute md:text-[28px]"
+      <div className="rise grid gap-14 [animation-delay:160ms] md:grid-cols-12 md:gap-5">
+        <dl className="text-[16px] md:col-span-4">
+          {details.map((item) => (
+            <div
+              key={item.label}
+              className="flex items-baseline justify-between gap-4 border-t border-line py-4 last:border-b"
             >
-              {site.email}
-            </a>
-          </div>
-          <div>
-            <Label>Instagram</Label>
-            <a
-              href={site.instagram.url}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-2 inline-block text-[22px] font-semibold tracking-[-0.01em] hover:text-mute md:text-[28px]"
-            >
-              {site.instagram.handle}
-            </a>
-            <p className="mt-1 text-[15px] text-mute">DM으로도 문의하실 수 있어요.</p>
-          </div>
-          <div>
-            <Label>Studio</Label>
-            <p className="mt-2 text-[22px] font-semibold tracking-[-0.01em] md:text-[28px]">
-              {site.location}
-            </p>
-          </div>
-        </div>
+              <dt className="text-mute">{item.label}</dt>
+              <dd className="text-right">
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    {...(item.href.startsWith("http")
+                      ? { target: "_blank", rel: "noreferrer" }
+                      : {})}
+                    className="transition-colors hover:text-mute"
+                  >
+                    {item.value}
+                  </a>
+                ) : (
+                  item.value
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
 
-        <div className="md:col-span-6 md:col-start-7">
-          <Label>Project Inquiry</Label>
-          <p className="mb-8 mt-2 text-[16px] leading-[1.85] text-mute">
-            문의 내용을 남겨주시면 확인 후 연락드리겠습니다.
-          </p>
+        <div className="md:col-span-7 md:col-start-6">
           <ContactForm />
         </div>
       </div>

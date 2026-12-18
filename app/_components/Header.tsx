@@ -28,10 +28,10 @@ export default function Header() {
           onClick={() => setOpen(false)}
           aria-label={site.name}
         >
-          <Logo className="h-[22px] md:h-[28px]" />
+          <Logo className="h-[24px] md:ml-8 md:h-[34px] lg:ml-16" />
         </Link>
 
-        <nav className="hidden items-center gap-9 text-[15px] md:mr-8 md:flex lg:mr-16">
+        <nav className="hidden items-center gap-12 text-[17px] md:mr-16 md:flex lg:mr-28">
           {menu.map((item) => {
             const active = isActive(item.href);
             return (

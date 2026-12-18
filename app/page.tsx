@@ -43,19 +43,22 @@ export default function Home() {
       {/* 처음 들어올 때 나오는 인트로 */}
       <Intro />
 
-      {/* 첫 화면: 왼쪽 소개 + 오른쪽 대표 사진 */}
-      <HeroSlides slides={slides}>
-        <h1 className="text-[28px] font-semibold leading-[1.35] tracking-[-0.02em] md:text-[clamp(28px,2.7vw,46px)]">
+      {/* 첫 화면: 화면 가득 대표 사진 */}
+      <HeroSlides slides={slides} />
+
+      {/* 스튜디오 한 줄 소개 */}
+      <section className="px-5 pt-20 md:px-8 md:pt-28">
+        <h1 className="max-w-3xl text-[24px] font-semibold leading-[1.4] tracking-[-0.02em] md:text-[34px]">
           {intro.lines.map((line) => (
             <span key={line} className="block">
               {line}
             </span>
           ))}
         </h1>
-      </HeroSlides>
+      </section>
 
       {/* 최근 프로젝트 */}
-      <section className="px-5 pb-28 pt-20 md:px-8 md:pb-40 md:pt-28">
+      <section className="px-5 pb-28 pt-16 md:px-8 md:pb-40 md:pt-20">
         <div className="mb-5 flex items-baseline justify-between">
           <Label>Selected Projects</Label>
           <ArrowLink href="/projects">

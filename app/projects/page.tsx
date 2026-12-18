@@ -13,9 +13,9 @@ export default function ProjectsPage() {
   return (
     <main className="flex-1 px-5 pb-28 pt-12 md:px-8 md:pb-40 md:pt-20">
       <div className="mb-10 grid gap-4 md:grid-cols-12 md:gap-5">
-        <h1 className="rise text-[32px] font-medium tracking-[-0.03em] md:col-span-6 md:text-[48px]">
+        <h1 className="rise text-[32px] font-semibold tracking-[-0.03em] md:col-span-6 md:text-[48px]">
           Projects
-          <sup className="ml-1 align-super text-[16px] font-normal tabular-nums text-mute md:text-[16px]">
+          <sup className="ml-1 align-super text-[16px] font-semibold tabular-nums text-mute md:text-[16px]">
             ({projects.length})
           </sup>
         </h1>

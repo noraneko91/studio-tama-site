@@ -75,7 +75,7 @@ export default function Header() {
                   0{index + 1}
                 </span>
                 <span
-                  className={`text-3xl font-medium tracking-tight ${
+                  className={`text-3xl font-semibold tracking-tight ${
                     isActive(item.href) ? "text-ink" : "text-ink/60"
                   }`}
                 >

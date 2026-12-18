@@ -66,7 +66,7 @@ export default function Intro() {
         leaving ? "intro-leave" : ""
       }`}
     >
-      <p className="flex items-baseline text-[22vw] font-light leading-none md:text-[180px]">
+      <p className="flex items-baseline text-[22vw] font-semibold leading-none md:text-[180px]">
         <span className="intro-left inline-block">(</span>
         <span className="intro-star inline-block px-[0.06em]">*</span>
         <span className="intro-right inline-block">)</span>

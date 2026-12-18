@@ -61,7 +61,7 @@ export default async function ProjectPage({ params }: Props) {
             </Link>{" "}
             / {project.category} / {String(index + 1).padStart(2, "0")}
           </p>
-          <h1 className="rise mt-8 text-[32px] font-medium leading-[1.1] tracking-[-0.03em] [animation-delay:80ms] md:mt-12 md:text-[48px]">
+          <h1 className="rise mt-8 text-[32px] font-semibold leading-[1.1] tracking-[-0.03em] [animation-delay:80ms] md:mt-12 md:text-[48px]">
             {project.name}
             <span className="block text-mute">{project.place}</span>
           </h1>
@@ -82,7 +82,7 @@ export default async function ProjectPage({ params }: Props) {
           {project.concept && (
             <div className="rise mt-10 [animation-delay:240ms]">
               {project.concept.title && (
-                <h2 className="text-[20px] font-medium leading-[1.4] tracking-[-0.02em] md:text-[24px]">
+                <h2 className="text-[20px] font-semibold leading-[1.4] tracking-[-0.02em] md:text-[24px]">
                   {project.concept.title}
                 </h2>
               )}
@@ -149,9 +149,9 @@ export default async function ProjectPage({ params }: Props) {
       <nav className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 border-t border-line px-5 py-8 text-[15px] md:px-8 md:py-10">
         <Link href={`/projects/${prev.slug}`} className="group min-w-0">
           <span className="text-mute">← Prev</span>
-          <span className="mt-1 block truncate font-medium group-hover:text-mute">
+          <span className="mt-1 block truncate font-semibold group-hover:text-mute">
             {prev.name}
-            <span className="hidden font-normal text-mute md:inline"> {prev.place}</span>
+            <span className="hidden font-semibold text-mute md:inline"> {prev.place}</span>
           </span>
         </Link>
         <Link href="/projects" aria-label="All projects" className="text-[18px] hover:text-mute">
@@ -159,9 +159,9 @@ export default async function ProjectPage({ params }: Props) {
         </Link>
         <Link href={`/projects/${next.slug}`} className="group min-w-0 text-right">
           <span className="text-mute">Next →</span>
-          <span className="mt-1 block truncate font-medium group-hover:text-mute">
+          <span className="mt-1 block truncate font-semibold group-hover:text-mute">
             {next.name}
-            <span className="hidden font-normal text-mute md:inline"> {next.place}</span>
+            <span className="hidden font-semibold text-mute md:inline"> {next.place}</span>
           </span>
         </Link>
       </nav>

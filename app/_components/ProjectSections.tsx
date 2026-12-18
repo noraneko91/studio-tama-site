@@ -48,7 +48,7 @@ export default function ProjectSections({
                     ({String(number).padStart(2, "0")})
                   </p>
                   <div className="max-w-2xl md:col-span-9">
-                    <h3 className="text-[18px] font-medium tracking-[-0.01em] md:text-[20px]">
+                    <h3 className="text-[18px] font-semibold tracking-[-0.01em] md:text-[20px]">
                       {section.title}
                     </h3>
                     {section.text && (

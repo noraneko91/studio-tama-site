@@ -42,7 +42,7 @@ export default function ProjectCard({
           {String(number).padStart(2, "0")}
         </span>
         <span className="min-w-0">
-          <span className="font-medium">
+          <span className="font-semibold">
             {/* 마우스를 올리면 별(*)이 나타나요 */}
             <span className="mr-0 inline-block w-0 overflow-hidden align-bottom transition-all duration-300 group-hover:mr-1 group-hover:w-[0.6em]">
               *

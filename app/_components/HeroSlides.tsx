@@ -50,7 +50,7 @@ export default function HeroSlides({
         <div className="hidden text-[15px] md:block">
           <Controls index={index} total={slides.length} go={go} />
           <Link href={slide.href} className="mt-2 block hover:text-mute">
-            <span className="font-medium">{slide.title}</span>
+            <span className="font-semibold">{slide.title}</span>
             <span className="block text-mute">{slide.meta}</span>
           </Link>
         </div>

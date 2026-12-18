@@ -30,6 +30,8 @@ html {
 body {
   background-color: var(--paper);
   color: var(--ink);
+  /* 글씨체: Pretendard Variable SemiBold (굵기 600) */
+  font-weight: 600;
   /* 한글이 단어 중간에서 줄바꿈되지 않게 */
   word-break: keep-all;
   letter-spacing: -0.005em;

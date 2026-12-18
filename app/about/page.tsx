@@ -27,7 +27,7 @@ export default function AboutPage() {
       <section className="grid gap-6 px-5 pb-24 pt-12 md:grid-cols-12 md:gap-5 md:px-8 md:pb-32 md:pt-20">
         <Label className="rise md:col-span-3">About</Label>
         <div className="md:col-span-9">
-          <h1 className="rise max-w-4xl text-[26px] font-medium leading-[1.4] tracking-[-0.02em] [animation-delay:80ms] md:text-[40px]">
+          <h1 className="rise max-w-4xl text-[26px] font-semibold leading-[1.4] tracking-[-0.02em] [animation-delay:80ms] md:text-[40px]">
             {statement.headline}
           </h1>
           <div className="rise mt-12 grid gap-8 text-[16px] leading-[1.85] [animation-delay:160ms] md:mt-16 md:grid-cols-2 md:gap-5">
@@ -51,10 +51,10 @@ export default function AboutPage() {
         <div className="grid grid-cols-2 gap-5 md:col-span-9 md:grid-cols-4">
           {elements.map((element) => (
             <div key={element.title} className="reveal">
-              <p className="text-[28px] font-light md:text-[40px]">
+              <p className="text-[28px] font-semibold md:text-[40px]">
                 <Mark />
               </p>
-              <p className="mt-4 text-[15px] font-medium">{element.title}</p>
+              <p className="mt-4 text-[15px] font-semibold">{element.title}</p>
               <p className="text-[15px] text-mute">{element.ko}</p>
             </div>
           ))}
@@ -74,7 +74,7 @@ export default function AboutPage() {
                 {String(index + 1).padStart(2, "0")}
               </span>
               <p>
-                <span className="font-medium">{service.title}</span>
+                <span className="font-semibold">{service.title}</span>
                 <span className="block text-[15px] text-mute">{service.ko}</span>
               </p>
               <p className="leading-7 text-ink/75">{service.description}</p>
@@ -90,8 +90,8 @@ export default function AboutPage() {
           {process.map((step, index) => (
             <li key={step.title} className="reveal text-[16px]">
               <p className="tabular-nums text-mute">({String(index + 1).padStart(2, "0")})</p>
-              <p className="mt-3 font-medium">
-                {step.title} <span className="font-normal text-mute">{step.ko}</span>
+              <p className="mt-3 font-semibold">
+                {step.title} <span className="font-semibold text-mute">{step.ko}</span>
               </p>
               <p className="mt-2 leading-7 text-ink/75">{step.description}</p>
             </li>
@@ -121,7 +121,7 @@ export default function AboutPage() {
                       className="reveal grid grid-cols-[1fr_auto] items-baseline gap-x-3 border-b border-line py-3 text-[16px] md:grid-cols-[1.2fr_1.6fr_6rem]"
                     >
                       <span>
-                        <span className="font-medium">{item.publication}</span>
+                        <span className="font-semibold">{item.publication}</span>
                         {item.note && (
                           <span className="ml-2 text-mute">({item.note})</span>
                         )}

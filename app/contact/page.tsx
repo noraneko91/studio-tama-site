@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main className="flex-1 px-5 pb-28 pt-12 md:px-8 md:pb-40 md:pt-20">
-      <h1 className="rise max-w-3xl text-[32px] font-medium leading-[1.15] tracking-[-0.03em] md:text-[48px]">
+      <h1 className="rise max-w-3xl text-[32px] font-semibold leading-[1.15] tracking-[-0.03em] md:text-[48px]">
         공간에 대한 이야기를
         <br />
         들려주세요.
@@ -22,7 +22,7 @@ export default function ContactPage() {
             <Label>E-mail</Label>
             <a
               href={`mailto:${site.email}`}
-              className="mt-2 inline-block text-[22px] font-medium tracking-[-0.01em] hover:text-mute md:text-[28px]"
+              className="mt-2 inline-block text-[22px] font-semibold tracking-[-0.01em] hover:text-mute md:text-[28px]"
             >
               {site.email}
             </a>
@@ -33,7 +33,7 @@ export default function ContactPage() {
               href={site.instagram.url}
               target="_blank"
               rel="noreferrer"
-              className="mt-2 inline-block text-[22px] font-medium tracking-[-0.01em] hover:text-mute md:text-[28px]"
+              className="mt-2 inline-block text-[22px] font-semibold tracking-[-0.01em] hover:text-mute md:text-[28px]"
             >
               {site.instagram.handle}
             </a>
@@ -41,7 +41,7 @@ export default function ContactPage() {
           </div>
           <div>
             <Label>Studio</Label>
-            <p className="mt-2 text-[22px] font-medium tracking-[-0.01em] md:text-[28px]">
+            <p className="mt-2 text-[22px] font-semibold tracking-[-0.01em] md:text-[28px]">
               {site.location}
             </p>
           </div>

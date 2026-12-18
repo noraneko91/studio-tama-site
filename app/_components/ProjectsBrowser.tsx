@@ -140,7 +140,7 @@ function ProjectIndex({ list }: { list: Project[] }) {
               {String(projects.indexOf(project) + 1).padStart(2, "0")}
             </span>
             <span className="min-w-0">
-              <span className="font-medium">
+              <span className="font-semibold">
                 <span className="inline-block w-0 overflow-hidden align-bottom transition-all duration-300 group-hover:mr-1 group-hover:w-[0.6em]">
                   *
                 </span>

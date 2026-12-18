@@ -45,7 +45,7 @@ export default function Home() {
 
       {/* 첫 화면: 왼쪽 소개 + 오른쪽 대표 사진 */}
       <HeroSlides slides={slides}>
-        <h1 className="text-[28px] font-medium leading-[1.35] tracking-[-0.02em] md:text-[clamp(28px,2.7vw,46px)]">
+        <h1 className="text-[28px] font-semibold leading-[1.35] tracking-[-0.02em] md:text-[clamp(28px,2.7vw,46px)]">
           {intro.lines.map((line) => (
             <span key={line} className="block">
               {line}

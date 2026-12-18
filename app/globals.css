@@ -92,37 +92,6 @@ html[data-intro="playing"] .rise {
 }
 
 /* 양쪽 괄호가 멀리서 가운데로 모여 공간을 감싸요 */
-@keyframes intro-left {
-  from {
-    opacity: 0;
-    transform: translateX(-28vw);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes intro-right {
-  from {
-    opacity: 0;
-    transform: translateX(28vw);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-/* 별이 빙글 돌며 괄호 사이에 내려앉아요 */
-@keyframes intro-star {
-  from {
-    opacity: 0;
-    transform: translateY(-1.2em) rotate(-180deg) scale(0.5);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(-0.32em) scale(0.82);
-  }
-}
 @keyframes intro-fade {
   from {
     opacity: 0;
@@ -138,17 +107,8 @@ html[data-intro="playing"] .rise {
   }
 }
 
-.intro-left {
-  animation: intro-left 1100ms cubic-bezier(0.7, 0, 0.2, 1) both;
-}
-.intro-right {
-  animation: intro-right 1100ms cubic-bezier(0.7, 0, 0.2, 1) both;
-}
-.intro-star {
-  animation: intro-star 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 900ms both;
-}
-.intro-name {
-  animation: intro-fade 600ms ease 1300ms both;
+.intro-logo {
+  animation: intro-fade 700ms ease 150ms both;
 }
 .intro-leave {
   animation: intro-out 700ms ease both;

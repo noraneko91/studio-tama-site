@@ -4,7 +4,7 @@ import {
   projects,
   projectYear,
 } from "@/data/projects";
-import { intro, services } from "@/data/site";
+import { intro } from "@/data/site";
 import HeroSlides, { type Slide } from "./_components/HeroSlides";
 import Intro from "./_components/Intro";
 import Label from "./_components/Label";
@@ -52,12 +52,6 @@ export default function Home() {
             </span>
           ))}
         </h1>
-        <p className="mt-5 text-[15px] text-mute">{intro.en}</p>
-        <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-[15px]">
-          {services.map((service) => (
-            <li key={service.title}>({service.title})</li>
-          ))}
-        </ul>
       </HeroSlides>
 
       {/* 최근 프로젝트 */}

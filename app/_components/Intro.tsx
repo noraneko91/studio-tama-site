@@ -1,14 +1,14 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import { site } from "@/data/site";
+import Logo from "./Logo";
 import { INTRO_KEY } from "./introKey";
 
-const HOLD = 2000; // 괄호가 모이고 별이 내려앉을 때까지 기다리는 시간(ms)
+const HOLD = 1600; // 로고를 보여주는 시간(ms)
 const FADE = 700; // 화면이 사라지는 시간(ms)
 
 // 처음 들어왔을 때 한 번만 보여주는 인트로예요.
-// 양쪽 괄호가 가운데로 모여 공간을 감싸고, 그 안에 별(개념)이 내려앉아요. → ( * )
+// 로고가 조용히 나타났다가 사라져요.
 // html 태그의 data-intro 값으로 상태를 표시해요. (globals.css에서 사용)
 // playing: 재생 중 / leaving: 사라지는 중 / done: 끝
 export default function Intro() {
@@ -66,14 +66,9 @@ export default function Intro() {
         leaving ? "intro-leave" : ""
       }`}
     >
-      <p className="flex items-baseline text-[22vw] font-semibold leading-none md:text-[180px]">
-        <span className="intro-left inline-block">(</span>
-        <span className="intro-star inline-block px-[0.06em]">*</span>
-        <span className="intro-right inline-block">)</span>
-      </p>
-      <p className="intro-name mt-8 text-[15px] font-semibold tracking-[0.3em]">
-        {site.name}
-      </p>
+      <div className="intro-logo">
+        <Logo className="h-[14vw] max-h-[96px]" />
+      </div>
     </div>
   );
 }

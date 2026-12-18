@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { site } from "@/data/site";
-import Mark from "./Mark";
+import Logo from "./Logo";
 
 // 상단 메뉴예요. 지금 보고 있는 메뉴는 괄호로 감싸져요. 예) (Projects)
 const menu = [
@@ -26,10 +26,9 @@ export default function Header() {
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="flex items-baseline gap-2 text-[15px] font-semibold tracking-[0.06em] md:text-[17px]"
+          aria-label={site.name}
         >
-          <Mark />
-          {site.name}
+          <Logo className="h-[22px] md:h-[28px]" />
         </Link>
 
         <nav className="hidden items-center gap-9 text-[15px] md:mr-8 md:flex lg:mr-16">

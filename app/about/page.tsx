@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getProject, projects } from "@/data/projects";
 import { press } from "@/data/press";
-import { elements, process, services, statement } from "@/data/site";
+import { process, services, statement } from "@/data/site";
 import Label from "../_components/Label";
-import Mark from "../_components/Mark";
 import { ArrowLink } from "../_components/ui";
 
 export const metadata: Metadata = {
@@ -30,34 +29,11 @@ export default function AboutPage() {
           <h1 className="rise max-w-4xl text-[26px] font-semibold leading-[1.4] tracking-[-0.02em] [animation-delay:80ms] md:text-[40px]">
             {statement.headline}
           </h1>
-          <div className="rise mt-12 grid gap-8 text-[16px] leading-[1.85] [animation-delay:160ms] md:mt-16 md:grid-cols-2 md:gap-5">
-            <div className="space-y-4 text-ink/80">
-              {statement.ko.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-            <div className="space-y-4 text-mute">
-              {statement.en.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
+          <div className="rise mt-12 max-w-2xl space-y-4 text-[16px] leading-[1.85] text-ink/80 [animation-delay:160ms] md:mt-16">
+            {statement.ko.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
-        </div>
-      </section>
-
-      {/* 구조 · 동선 · 재료 · 빛 */}
-      <section className="grid gap-6 border-t border-line px-5 pb-24 pt-8 md:grid-cols-12 md:gap-5 md:px-8 md:pb-32">
-        <Label className="md:col-span-3">Approach</Label>
-        <div className="grid grid-cols-2 gap-5 md:col-span-9 md:grid-cols-4">
-          {elements.map((element) => (
-            <div key={element.title} className="reveal">
-              <p className="text-[28px] font-semibold md:text-[40px]">
-                <Mark />
-              </p>
-              <p className="mt-4 text-[15px] font-semibold">{element.title}</p>
-              <p className="text-[15px] text-mute">{element.ko}</p>
-            </div>
-          ))}
         </div>
       </section>
 

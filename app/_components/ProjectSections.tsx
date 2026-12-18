@@ -37,7 +37,7 @@ export default function ProjectSections({
 
   return (
     <>
-      <div className="flex flex-col gap-16 md:gap-24">
+      <div className="flex flex-col gap-12 md:gap-16">
         {sections.map((section, i) => {
           const { number, start } = meta[i];
           return (

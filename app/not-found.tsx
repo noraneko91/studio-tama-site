@@ -3,7 +3,7 @@ import { ArrowLink } from "./_components/ui";
 
 export default function NotFound() {
   return (
-    <main className="flex flex-1 flex-col items-start justify-center px-5 py-32 md:px-8">
+    <main className="flex flex-1 flex-col items-start justify-center wrap py-32">
       <p className="text-[64px] font-semibold leading-none md:text-[120px]">
         <Mark />
       </p>

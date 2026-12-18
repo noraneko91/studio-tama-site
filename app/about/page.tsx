@@ -23,13 +23,13 @@ export default function AboutPage() {
   return (
     <main className="flex-1">
       {/* 소개 */}
-      <section className="grid gap-6 px-5 pb-24 pt-12 md:grid-cols-12 md:gap-5 md:px-8 md:pb-32 md:pt-20">
-        <Label className="rise md:col-span-3">About</Label>
-        <div className="md:col-span-9">
+      <section className="grid gap-6 wrap pb-14 pt-10 md:grid-cols-12 md:gap-5 md:pb-20 md:pt-14">
+        <Label className="rise md:col-span-2">About</Label>
+        <div className="md:col-span-10">
           <h1 className="rise max-w-4xl text-[26px] font-semibold leading-[1.4] tracking-[-0.02em] [animation-delay:80ms] md:text-[40px]">
             {statement.headline}
           </h1>
-          <div className="rise mt-12 max-w-2xl space-y-4 text-[16px] leading-[1.85] text-ink/80 [animation-delay:160ms] md:mt-16">
+          <div className="rise mt-8 max-w-2xl space-y-4 text-[16px] leading-[1.85] text-ink/80 [animation-delay:160ms] md:mt-10">
             {statement.ko.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -38,13 +38,13 @@ export default function AboutPage() {
       </section>
 
       {/* 하는 일 */}
-      <section className="grid gap-6 border-t border-line px-5 pb-24 pt-8 md:grid-cols-12 md:gap-5 md:px-8 md:pb-32">
-        <Label className="md:col-span-3">Services</Label>
-        <div className="md:col-span-9">
+      <section className="grid gap-6 border-t border-line wrap pb-14 pt-6 md:grid-cols-12 md:gap-5 md:pb-20">
+        <Label className="md:col-span-2">Services</Label>
+        <div className="md:col-span-10">
           {services.map((service, index) => (
             <div
               key={service.title}
-              className="reveal grid gap-1 border-b border-line py-4 text-[16px] first:pt-0 md:grid-cols-[3rem_1fr_1.4fr] md:gap-5"
+              className="reveal grid gap-1 border-b border-line py-4 text-[16px] first:pt-0 md:grid-cols-[2.5rem_15rem_1fr] md:gap-5"
             >
               <span className="tabular-nums text-mute">
                 {String(index + 1).padStart(2, "0")}
@@ -60,9 +60,9 @@ export default function AboutPage() {
       </section>
 
       {/* 진행 과정 */}
-      <section className="grid gap-6 border-t border-line px-5 pb-24 pt-8 md:grid-cols-12 md:gap-5 md:px-8 md:pb-32">
-        <Label className="md:col-span-3">Process</Label>
-        <ol className="grid gap-8 sm:grid-cols-2 md:col-span-9 lg:grid-cols-4 lg:gap-5">
+      <section className="grid gap-6 border-t border-line wrap pb-14 pt-6 md:grid-cols-12 md:gap-5 md:pb-20">
+        <Label className="md:col-span-2">Process</Label>
+        <ol className="grid gap-8 sm:grid-cols-2 md:col-span-10 lg:grid-cols-4 lg:gap-8">
           {process.map((step, index) => (
             <li key={step.title} className="reveal text-[16px]">
               <p className="tabular-nums text-mute">({String(index + 1).padStart(2, "0")})</p>
@@ -78,10 +78,10 @@ export default function AboutPage() {
       {/* 소개된 매체 */}
       <section
         id="press"
-        className="grid gap-6 border-t border-line px-5 pb-24 pt-8 md:grid-cols-12 md:gap-5 md:px-8 md:pb-32"
+        className="grid gap-6 border-t border-line wrap pb-14 pt-6 md:grid-cols-12 md:gap-5 md:pb-20"
       >
-        <Label className="md:col-span-3">Press</Label>
-        <div className="flex flex-col gap-12 md:col-span-9">
+        <Label className="md:col-span-2">Press</Label>
+        <div className="flex flex-col gap-8 md:col-span-10">
           {pressGroups.map((group) => (
             <div key={group.kind}>
               <p className="border-b border-line pb-2 text-[15px] text-mute">
@@ -94,7 +94,7 @@ export default function AboutPage() {
                   return (
                     <div
                       key={`${item.publication}-${item.project}`}
-                      className="reveal grid grid-cols-[1fr_auto] items-baseline gap-x-3 border-b border-line py-3 text-[16px] md:grid-cols-[1.2fr_1.6fr_6rem]"
+                      className="reveal grid grid-cols-[1fr_auto] items-baseline gap-x-3 border-b border-line py-3 text-[16px] md:grid-cols-[18rem_1fr_6rem]"
                     >
                       <span>
                         <span className="font-semibold">{item.publication}</span>
@@ -124,13 +124,13 @@ export default function AboutPage() {
       </section>
 
       {/* 함께한 브랜드 */}
-      <section className="grid gap-6 border-t border-line px-5 pb-24 pt-8 md:grid-cols-12 md:gap-5 md:px-8 md:pb-32">
-        <Label className="md:col-span-3">Clients</Label>
-        <div className="md:col-span-9">
+      <section className="grid gap-6 border-t border-line wrap pb-14 pt-6 md:grid-cols-12 md:gap-5 md:pb-20">
+        <Label className="md:col-span-2">Clients</Label>
+        <div className="md:col-span-10">
           <p className="max-w-3xl text-[20px] leading-[1.6] tracking-[-0.01em] md:text-[26px]">
             {clients.join(", ")}
           </p>
-          <ArrowLink href="/contact" className="mt-10">
+          <ArrowLink href="/contact" className="mt-6">
             Start a project
           </ArrowLink>
         </div>

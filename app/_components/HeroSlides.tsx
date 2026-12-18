@@ -61,7 +61,7 @@ export default function HeroSlides({ slides }: { slides: Slide[] }) {
         ))}
       </Link>
 
-      <div className="flex items-center justify-between gap-4 px-5 py-3 text-[15px] md:px-8">
+      <div className="flex items-center justify-between gap-4 wrap py-3 text-[15px]">
         <Link href={slide.href} className="min-w-0 truncate hover:text-mute">
           {slide.title}
           <span className="hidden text-mute sm:inline"> {slide.meta}</span>

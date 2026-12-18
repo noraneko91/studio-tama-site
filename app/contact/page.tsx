@@ -15,8 +15,8 @@ const details = [
 
 export default function ContactPage() {
   return (
-    <main className="flex-1 px-5 pb-28 pt-12 md:px-8 md:pb-40 md:pt-20">
-      <div className="mb-10 grid gap-4 md:mb-14 md:grid-cols-12 md:gap-5">
+    <main className="flex-1 wrap pb-20 pt-10 md:pb-28 md:pt-14">
+      <div className="mb-8 grid gap-4 md:mb-10 md:grid-cols-12 md:gap-5">
         <h1 className="rise text-[32px] font-semibold tracking-[-0.03em] md:col-span-6 md:text-[48px]">
           Contact
         </h1>
@@ -27,7 +27,7 @@ export default function ContactPage() {
         </p>
       </div>
 
-      <div className="rise grid gap-14 [animation-delay:160ms] md:grid-cols-12 md:gap-5">
+      <div className="rise grid gap-10 [animation-delay:160ms] md:grid-cols-12 md:gap-5">
         <dl className="text-[16px] md:col-span-4">
           {details.map((item) => (
             <div

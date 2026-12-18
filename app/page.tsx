@@ -47,7 +47,7 @@ export default function Home() {
       <HeroSlides slides={slides} />
 
       {/* 스튜디오 한 줄 소개 */}
-      <section className="px-5 pt-20 md:px-8 md:pt-28">
+      <section className="wrap pt-14 md:pt-20">
         <h1 className="max-w-3xl text-[24px] font-semibold leading-[1.4] tracking-[-0.02em] md:text-[34px]">
           {intro.lines.map((line) => (
             <span key={line} className="block">
@@ -58,7 +58,7 @@ export default function Home() {
       </section>
 
       {/* 최근 프로젝트 */}
-      <section className="px-5 pb-28 pt-16 md:px-8 md:pb-40 md:pt-20">
+      <section className="wrap pb-20 pt-10 md:pb-28 md:pt-14">
         <div className="mb-5 flex items-baseline justify-between">
           <Label>Selected Projects</Label>
           <ArrowLink href="/projects">

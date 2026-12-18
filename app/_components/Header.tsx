@@ -22,16 +22,16 @@ export default function Header() {
 
   return (
     <header className="site-header fixed left-0 top-0 z-50 w-full bg-paper">
-      <div className="flex h-16 items-center justify-between px-5 md:h-20 md:px-8">
+      <div className="flex h-16 items-center justify-between wrap md:h-20">
         <Link
           href="/"
           onClick={() => setOpen(false)}
           aria-label={site.name}
         >
-          <Logo className="h-[24px] md:ml-8 md:h-[34px] lg:ml-16" />
+          <Logo className="h-[24px] md:h-[34px]" />
         </Link>
 
-        <nav className="hidden items-center gap-12 text-[17px] md:mr-16 md:flex lg:mr-28">
+        <nav className="hidden items-center gap-12 text-[17px] md:flex">
           {menu.map((item) => {
             const active = isActive(item.href);
             return (

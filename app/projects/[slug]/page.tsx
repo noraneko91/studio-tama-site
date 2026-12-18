@@ -53,7 +53,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <main className="flex-1">
       {/* 제목 · 정보 · 대표 사진 */}
-      <section className="grid gap-10 px-5 pb-20 pt-10 md:grid-cols-12 md:gap-5 md:px-8 md:pb-28 md:pt-16">
+      <section className="grid gap-10 wrap pb-16 pt-10 md:grid-cols-12 md:gap-5 md:pb-20 md:pt-14">
         <div className="flex flex-col md:col-span-5 md:pr-8">
           <p className="rise text-[15px] text-mute">
             <Link href="/projects" className="hover:text-ink">
@@ -117,13 +117,13 @@ export default async function ProjectPage({ params }: Props) {
       </section>
 
       {/* 공간별 설명과 사진: 가로로 넘겨 보고, 누르면 크게 봐요 */}
-      <div className="px-5 pb-24 md:px-8 md:pb-32">
+      <div className="wrap pb-16 md:pb-24">
         <ProjectSections sections={project.sections} alt={alt} />
       </div>
 
       {/* 이 프로젝트의 언론 보도 */}
       {press.length > 0 && (
-        <section className="grid gap-6 border-t border-line px-5 pb-20 pt-8 md:grid-cols-12 md:gap-5 md:px-8">
+        <section className="grid gap-6 border-t border-line wrap pb-20 pt-8 md:grid-cols-12 md:gap-5">
           <Label className="md:col-span-3">Press</Label>
           <ul className="text-[15px] md:col-span-9">
             {press.map((item) => (
@@ -146,7 +146,7 @@ export default async function ProjectPage({ params }: Props) {
       )}
 
       {/* 이전 · 다음 프로젝트 */}
-      <nav className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 border-t border-line px-5 py-8 text-[15px] md:px-8 md:py-10">
+      <nav className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 border-t border-line wrap py-8 text-[15px] md:py-10">
         <Link href={`/projects/${prev.slug}`} className="group min-w-0">
           <span className="text-mute">← Prev</span>
           <span className="mt-1 block truncate font-semibold group-hover:text-mute">

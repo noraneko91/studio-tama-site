@@ -4,7 +4,7 @@ import { ArrowLink } from "./ui";
 
 export default function Footer() {
   return (
-    <footer className="mt-auto border-t border-line px-5 pb-6 pt-10 text-[15px] md:px-8">
+    <footer className="mt-auto border-t border-line wrap pb-6 pt-10 text-[15px]">
       <div className="grid gap-8 md:grid-cols-12">
         <div className="md:col-span-6">
           <Logo className="h-[26px]" />
@@ -33,7 +33,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <p className="mt-12 text-mute">
+      <p className="mt-10 text-mute">
         © {new Date().getFullYear()} {site.name}. All rights reserved.
       </p>
     </footer>

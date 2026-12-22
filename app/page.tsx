@@ -2,6 +2,7 @@ import { projects } from "@/data/projects";
 import { intro } from "@/data/site";
 import Intro from "./_components/Intro";
 import ProjectCard from "./_components/ProjectCard";
+import Lang from "./_components/Lang";
 
 export default function Home() {
   return (
@@ -12,11 +13,19 @@ export default function Home() {
       {/* 스튜디오 한 줄 소개 */}
       <section className="wrap pt-10 md:pt-14">
         <h1 className="max-w-3xl text-[24px] font-semibold leading-[1.4] tracking-[-0.02em] md:text-[34px]">
-          {intro.lines.map((line) => (
-            <span key={line} className="block">
-              {line}
-            </span>
-          ))}
+          <Lang
+            className="block"
+            en={intro.lines.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+            ko={intro.linesKo.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          />
         </h1>
       </section>
 

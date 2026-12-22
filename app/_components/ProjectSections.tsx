@@ -10,6 +10,7 @@ import {
 } from "react";
 import type { ProjectImage, ProjectSection } from "@/data/projects";
 import { ArrowButton, Counter } from "./ui";
+import Lang from "./Lang";
 
 // 프로젝트 상세의 공간별 설명과 사진이에요.
 // 사진은 묶음마다 가로로 넘겨 보고(스와이프·화살표), 누르면 전체 화면으로 크게 봐요.
@@ -52,9 +53,12 @@ export default function ProjectSections({
                       {section.title}
                     </h3>
                     {section.text && (
-                      <p className="mt-3 text-[16px] leading-[1.85] text-ink/75">
-                        {section.text}
-                      </p>
+                      <Lang
+                        as="p"
+                        className="mt-3 text-[16px] leading-[1.85] text-ink/75"
+                        en={section.text}
+                        ko={section.textKo}
+                      />
                     )}
                   </div>
                 </div>
@@ -110,8 +114,10 @@ function Slider({
     const items = Array.from(el.children) as HTMLElement[];
     let nearest = 0;
     items.forEach((item, i) => {
-      if (Math.abs(item.offsetLeft - el.scrollLeft) <
-          Math.abs(items[nearest].offsetLeft - el.scrollLeft)) {
+      if (
+        Math.abs(item.offsetLeft - el.scrollLeft) <
+        Math.abs(items[nearest].offsetLeft - el.scrollLeft)
+      ) {
         nearest = i;
       }
     });
@@ -138,7 +144,8 @@ function Slider({
       0,
       items.findIndex((item) => item.offsetLeft >= el.scrollLeft - 4),
     );
-    const target = items[Math.min(Math.max(now + direction, 0), items.length - 1)];
+    const target =
+      items[Math.min(Math.max(now + direction, 0), items.length - 1)];
     el.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
     return true;
   }, []);
@@ -201,8 +208,16 @@ function Slider({
         <Counter index={current} total={images.length} />
         {!fits && (
           <span className="-mr-3 flex">
-            <ArrowButton direction={-1} disabled={edges.start} onClick={() => step(-1)} />
-            <ArrowButton direction={1} disabled={edges.end} onClick={() => step(1)} />
+            <ArrowButton
+              direction={-1}
+              disabled={edges.start}
+              onClick={() => step(-1)}
+            />
+            <ArrowButton
+              direction={1}
+              disabled={edges.end}
+              onClick={() => step(1)}
+            />
           </span>
         )}
       </div>
@@ -300,7 +315,9 @@ function Lightbox({
 
   // 크게 보는 동안 원래 자리의 사진은 비워 둬요 (앞으로 나온 것처럼)
   useEffect(() => {
-    const thumb = document.querySelector<HTMLElement>(`[data-photo="${index}"]`);
+    const thumb = document.querySelector<HTMLElement>(
+      `[data-photo="${index}"]`,
+    );
     if (thumb) thumb.style.visibility = "hidden";
     return () => {
       if (thumb) thumb.style.visibility = "";
@@ -313,12 +330,17 @@ function Lightbox({
     closing.current = true;
     if (reduced()) return onClose();
 
-    const thumb = document.querySelector<HTMLElement>(`[data-photo="${index}"]`);
+    const thumb = document.querySelector<HTMLElement>(
+      `[data-photo="${index}"]`,
+    );
     const track = thumb?.parentElement;
     // 넘겨 본 사진이 줄 밖에 있으면 줄을 그 사진 쪽으로 옮겨 둬요
     if (thumb && track) {
       const left = thumb.offsetLeft;
-      if (left < track.scrollLeft || left + thumb.offsetWidth > track.scrollLeft + track.clientWidth) {
+      if (
+        left < track.scrollLeft ||
+        left + thumb.offsetWidth > track.scrollLeft + track.clientWidth
+      ) {
         track.scrollTo({ left, behavior: "instant" });
       }
     }
@@ -368,7 +390,9 @@ function Lightbox({
     const onWheel = (event: WheelEvent) => {
       event.preventDefault();
       const delta =
-        Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+        Math.abs(event.deltaX) > Math.abs(event.deltaY)
+          ? event.deltaX
+          : event.deltaY;
       if (Math.abs(delta) < 4 || Date.now() < lockedUntil) return;
       lockedUntil = Date.now() + 500;
       go(Math.sign(delta));
@@ -434,7 +458,12 @@ function Lightbox({
             <Counter index={index} total={total} />
             {caption && <span className="ml-3 text-mute">{caption}</span>}
           </span>
-          <button type="button" onClick={close} autoFocus className="hover:text-mute">
+          <button
+            type="button"
+            onClick={close}
+            autoFocus
+            className="hover:text-mute"
+          >
             (Close)
           </button>
         </div>

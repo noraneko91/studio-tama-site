@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { site } from "@/data/site";
+import { setLang, useLang } from "./langStore";
 import Logo from "./Logo";
 
 // 상단 메뉴예요. 지금 보고 있는 메뉴는 괄호로 감싸져요. 예) (Projects)
@@ -23,41 +24,41 @@ export default function Header() {
   return (
     <header className="site-header fixed left-0 top-0 z-50 w-full bg-paper">
       <div className="flex h-16 items-center justify-between wrap md:h-20">
-        <Link
-          href="/"
-          onClick={() => setOpen(false)}
-          aria-label={site.name}
-        >
+        <Link href="/" onClick={() => setOpen(false)} aria-label={site.name}>
           <Logo className="h-[24px] md:h-[34px]" />
         </Link>
 
-        <nav className="hidden items-center gap-12 text-[17px] md:flex">
-          {menu.map((item) => {
-            const active = isActive(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`group transition-colors ${
-                  active ? "text-ink" : "text-mute hover:text-ink"
-                }`}
-              >
-                <Paren show={active}>(</Paren>
-                {item.label}
-                <Paren show={active}>)</Paren>
-              </Link>
-            );
-          })}
-        </nav>
+        <div className="flex items-center gap-6 md:gap-12">
+          <nav className="hidden items-center gap-12 text-[17px] md:flex">
+            {menu.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`group transition-colors ${
+                    active ? "text-ink" : "text-mute hover:text-ink"
+                  }`}
+                >
+                  <Paren show={active}>(</Paren>
+                  {item.label}
+                  <Paren show={active}>)</Paren>
+                </Link>
+              );
+            })}
+          </nav>
 
-        <button
-          type="button"
-          className="text-[16px] md:hidden"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? "(Close)" : "Menu"}
-        </button>
+          <LangToggle />
+
+          <button
+            type="button"
+            className="text-[16px] md:hidden"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? "(Close)" : "Menu"}
+          </button>
+        </div>
       </div>
 
       {open && (
@@ -105,5 +106,27 @@ function Paren({ show, children }: { show: boolean; children: string }) {
     >
       {children}
     </span>
+  );
+}
+
+// EN | KR 버튼: 누르면 사이트 글이 그 언어로 바뀌고, 다음에 와도 기억해요.
+function LangToggle() {
+  const lang = useLang();
+  return (
+    <div className="flex items-center gap-1.5 text-[15px] md:text-[17px]">
+      {(["en", "ko"] as const).map((code, i) => (
+        <span key={code} className="flex items-center gap-1.5">
+          {i > 0 && <span className="text-line">|</span>}
+          <button
+            type="button"
+            onClick={() => setLang(code)}
+            aria-pressed={lang === code}
+            className={lang === code ? "text-ink" : "text-mute hover:text-ink"}
+          >
+            {code === "en" ? "EN" : "KR"}
+          </button>
+        </span>
+      ))}
+    </div>
   );
 }

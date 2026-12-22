@@ -67,21 +67,28 @@ public/images/projects/new-project/
     slug: "new-project",
     // ...위와 같은 정보...
     concept: {
-      title: "콘셉트 제목",
-      lead: "한 줄 요약 (없어도 돼요)",
-      body: ["첫 번째 문단", "두 번째 문단"],
+      title: "Concept title",
+      lead: "One-line summary (optional)",
+      body: ["First paragraph", "Second paragraph"],
+      ko: {                                                   // KR 버튼용 한국어 (없어도 돼요)
+        title: "콘셉트 제목",
+        lead: "한 줄 요약",
+        body: ["첫 번째 문단", "두 번째 문단"],
+      },
     },
     sections: [
       { photos: ["02.jpg", "03.jpg"] },                       // 제목 없는 묶음
       {
         title: "1F Entrance",
-        text: "공간 설명",
+        text: "Space description",
+        textKo: "공간 설명",                                   // KR 버튼용 한국어 (없어도 돼요)
         photos: ["04.jpg", "05.jpg", "06.jpg"],
       },
     ],
   },
 ```
 
+- 사이트 기본 글은 영문이고, 헤더의 **EN | KR** 버튼을 누르면 한국어가 보여요. `ko`, `textKo`를 비워 두면 KR에서도 영문이 그대로 나와요.
 - `cover: "05.jpg"`처럼 적으면 대표 사진을 바꿀 수 있어요. (기본은 첫 사진)
 - `sections`에 없는 파일 이름을 적으면 `npm run dev` 화면에 「사진을 찾을 수 없어요」라고 알려줘요.
 

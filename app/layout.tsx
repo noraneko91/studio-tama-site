@@ -20,15 +20,19 @@ export const metadata: Metadata = {
 const homePath = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/`;
 const introScript = `(function(){var d=document.documentElement;var p=location.pathname;if(p!=="${homePath}"&&p+"/"!=="${homePath}")return;try{var seen=sessionStorage.getItem("${INTRO_KEY}")==="1";var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;d.dataset.intro=seen||reduce?"done":"playing"}catch(e){d.dataset.intro="done"}})();`;
 
+// 화면이 그려지기 전에, 지난번에 고른 언어(EN | KR)를 적용해요. 처음 오면 영문이에요.
+const langScript = `(function(){try{if(localStorage.getItem("tama-lang")==="ko"){var d=document.documentElement;d.dataset.lang="ko";d.lang="ko"}}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className="h-full antialiased" suppressHydrationWarning>
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        <script dangerouslySetInnerHTML={{ __html: langScript }} />
         <noscript>
           <style>{`.intro-overlay{display:none}`}</style>
         </noscript>

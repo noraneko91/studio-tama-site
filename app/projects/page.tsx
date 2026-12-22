@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { projects } from "@/data/projects";
+import Lang from "../_components/Lang";
 import ProjectsBrowser, {
   ProjectsView,
 } from "../_components/ProjectsBrowser";
@@ -20,8 +21,10 @@ export default function ProjectsPage() {
           </sup>
         </h1>
         <p className="rise max-w-md text-[16px] leading-[1.85] text-mute [animation-delay:100ms] md:col-span-6 md:self-end">
-          From retail to F&amp;B, spaces shaped by Studio TAMA through
-          structure, circulation, material and light.
+          <Lang
+            en="From retail to F&B, spaces shaped by Studio TAMA through structure, circulation, material and light."
+            ko="리테일부터 F&B까지, 스튜디오 타마가 구조와 동선, 재료와 빛으로 풀어낸 공간들입니다."
+          />
         </p>
       </div>
 

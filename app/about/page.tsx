@@ -5,6 +5,7 @@ import { press } from "@/data/press";
 import { process, services, statement } from "@/data/site";
 import Label from "../_components/Label";
 import { ArrowLink } from "../_components/ui";
+import Lang from "../_components/Lang";
 
 export const metadata: Metadata = {
   title: "About",
@@ -27,13 +28,18 @@ export default function AboutPage() {
         <Label className="rise md:col-span-2">About</Label>
         <div className="md:col-span-10">
           <h1 className="rise max-w-4xl text-[26px] font-semibold leading-[1.4] tracking-[-0.02em] [animation-delay:80ms] md:text-[40px]">
-            {statement.headline}
+            <Lang en={statement.headline} ko={statement.headlineKo} />
           </h1>
-          <div className="rise mt-8 max-w-2xl space-y-4 text-[16px] leading-[1.85] text-ink/80 [animation-delay:160ms] md:mt-10">
-            {statement.en.map((paragraph) => (
+          <Lang
+            as="div"
+            className="rise mt-8 max-w-2xl space-y-4 text-[16px] leading-[1.85] text-ink/80 [animation-delay:160ms] md:mt-10"
+            en={statement.en.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
-          </div>
+            ko={statement.ko.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          />
         </div>
       </section>
 
@@ -51,8 +57,21 @@ export default function AboutPage() {
               </span>
               <p>
                 <span className="font-semibold">{service.title}</span>
+                <Lang
+                  en=""
+                  ko={
+                    <span className="block text-[15px] text-mute">
+                      {service.ko}
+                    </span>
+                  }
+                />
               </p>
-              <p className="leading-7 text-ink/75">{service.description}</p>
+              <Lang
+                as="p"
+                className="leading-7 text-ink/75"
+                en={service.description}
+                ko={service.descriptionKo}
+              />
             </div>
           ))}
         </div>
@@ -64,11 +83,24 @@ export default function AboutPage() {
         <ol className="grid gap-8 sm:grid-cols-2 md:col-span-10 lg:grid-cols-4 lg:gap-8">
           {process.map((step, index) => (
             <li key={step.title} className="reveal text-[16px]">
-              <p className="tabular-nums text-mute">({String(index + 1).padStart(2, "0")})</p>
+              <p className="tabular-nums text-mute">
+                ({String(index + 1).padStart(2, "0")})
+              </p>
               <p className="mt-3 font-semibold">
                 {step.title}
+                <Lang
+                  en=""
+                  ko={
+                    <span className="font-semibold text-mute"> {step.ko}</span>
+                  }
+                />
               </p>
-              <p className="mt-2 leading-7 text-ink/75">{step.description}</p>
+              <Lang
+                as="p"
+                className="mt-2 leading-7 text-ink/75"
+                en={step.description}
+                ko={step.descriptionKo}
+              />
             </li>
           ))}
         </ol>
@@ -96,7 +128,9 @@ export default function AboutPage() {
                       className="reveal grid grid-cols-[1fr_auto] items-baseline gap-x-3 border-b border-line py-3 text-[16px] md:grid-cols-[18rem_1fr_6rem]"
                     >
                       <span>
-                        <span className="font-semibold">{item.publication}</span>
+                        <span className="font-semibold">
+                          {item.publication}
+                        </span>
                         {item.note && (
                           <span className="ml-2 text-mute">({item.note})</span>
                         )}

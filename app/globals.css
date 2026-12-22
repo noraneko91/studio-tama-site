@@ -212,3 +212,9 @@ html[data-intro="playing"] .rise {
     opacity: 0.35;
   }
 }
+
+/* EN | KR 버튼: 고른 언어의 글만 보여요 (Lang.tsx) */
+html:not([data-lang="ko"]) .lang-ko,
+html[data-lang="ko"] .lang-en {
+  display: none !important;
+}

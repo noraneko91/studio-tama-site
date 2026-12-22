@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/data/site";
 import ContactForm from "../_components/ContactForm";
+import Lang from "../_components/Lang";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -9,7 +10,11 @@ export const metadata: Metadata = {
 // 연락처 목록이에요. 순서를 바꾸거나 줄을 추가하면 그대로 화면에 반영돼요.
 const details = [
   { label: "E-mail", value: site.email, href: `mailto:${site.email}` },
-  { label: "Instagram", value: site.instagram.handle, href: site.instagram.url },
+  {
+    label: "Instagram",
+    value: site.instagram.handle,
+    href: site.instagram.url,
+  },
   { label: "Studio", value: site.location },
 ];
 
@@ -21,9 +26,22 @@ export default function ContactPage() {
           Contact
         </h1>
         <p className="rise max-w-md text-[16px] leading-[1.85] text-mute [animation-delay:100ms] md:col-span-6 md:self-end">
-          For project inquiries, send us an email or use the form below.
-          <br />
-          We will get back to you soon.
+          <Lang
+            en={
+              <>
+                For project inquiries, send us an email or use the form below.
+                <br />
+                We will get back to you soon.
+              </>
+            }
+            ko={
+              <>
+                프로젝트 문의는 메일이나 아래 양식으로 보내주세요.
+                <br />
+                확인 후 연락드리겠습니다.
+              </>
+            }
+          />
         </p>
       </div>
 

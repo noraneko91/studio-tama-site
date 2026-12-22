@@ -18,11 +18,11 @@ export default function ContactForm() {
     const data = new FormData(event.currentTarget);
     const value = (key: string) => String(data.get(key) ?? "").trim();
 
-    const subject = `[프로젝트 문의] ${value("name") || value("email")}`;
+    const subject = `[Project Inquiry] ${value("name") || value("email")}`;
     const body = [
-      `이름: ${value("name")}`,
-      `이메일: ${value("email")}`,
-      `연락처: ${value("phone")}`,
+      `Name: ${value("name")}`,
+      `E-mail: ${value("email")}`,
+      `Phone: ${value("phone")}`,
       "",
       value("message"),
     ].join("\n");
@@ -59,18 +59,18 @@ export default function ContactForm() {
           name="message"
           required
           rows={6}
-          placeholder="공간 유형, 위치·면적, 희망 일정, 예산 범위 등을 적어주세요."
+          placeholder="Type of space, location and size, schedule, budget range, etc."
           className={`${box} resize-y leading-7`}
         />
       </label>
 
       <div className="flex items-center justify-between gap-4 sm:col-span-2">
-        <span className="text-[13px] text-mute">* 필수 항목</span>
+        <span className="text-[13px] text-mute">* Required</span>
         <button
           type="submit"
           className="bg-ink px-8 py-3.5 text-[15px] text-paper transition-opacity hover:opacity-80"
         >
-          보내기
+          Send
         </button>
       </div>
     </form>
@@ -81,7 +81,7 @@ function FieldLabel({ text, required }: { text: string; required?: boolean }) {
   return (
     <span className="text-[15px] text-mute">
       {text}
-      {required && <span aria-label="필수"> *</span>}
+      {required && <span aria-label="required"> *</span>}
     </span>
   );
 }

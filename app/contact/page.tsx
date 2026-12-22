@@ -21,9 +21,9 @@ export default function ContactPage() {
           Contact
         </h1>
         <p className="rise max-w-md text-[16px] leading-[1.85] text-mute [animation-delay:100ms] md:col-span-6 md:self-end">
-          프로젝트 문의는 메일이나 아래 양식으로 보내주세요.
+          For project inquiries, send us an email or use the form below.
           <br />
-          확인 후 연락드리겠습니다.
+          We will get back to you soon.
         </p>
       </div>
 

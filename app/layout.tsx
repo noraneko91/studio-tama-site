@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s — STUDIO TAMA",
   },
   description:
-    "스튜디오 타마는 강렬한 비주얼과 공간의 언어를 통해 개념을 드러내는 서울의 공간 디자인 스튜디오입니다.",
+    "Studio TAMA is a Seoul-based interior and spatial branding studio that reveals ideas through bold visuals and the language of space.",
 };
 
 // 화면이 그려지기 전에 실행돼서, 인트로를 이미 봤으면 바로 숨깁니다. (Intro.tsx 참고)

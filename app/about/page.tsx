@@ -30,7 +30,7 @@ export default function AboutPage() {
             {statement.headline}
           </h1>
           <div className="rise mt-8 max-w-2xl space-y-4 text-[16px] leading-[1.85] text-ink/80 [animation-delay:160ms] md:mt-10">
-            {statement.ko.map((paragraph) => (
+            {statement.en.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
@@ -51,7 +51,6 @@ export default function AboutPage() {
               </span>
               <p>
                 <span className="font-semibold">{service.title}</span>
-                <span className="block text-[15px] text-mute">{service.ko}</span>
               </p>
               <p className="leading-7 text-ink/75">{service.description}</p>
             </div>
@@ -67,7 +66,7 @@ export default function AboutPage() {
             <li key={step.title} className="reveal text-[16px]">
               <p className="tabular-nums text-mute">({String(index + 1).padStart(2, "0")})</p>
               <p className="mt-3 font-semibold">
-                {step.title} <span className="font-semibold text-mute">{step.ko}</span>
+                {step.title}
               </p>
               <p className="mt-2 leading-7 text-ink/75">{step.description}</p>
             </li>

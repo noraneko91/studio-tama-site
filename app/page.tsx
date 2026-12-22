@@ -22,10 +22,10 @@ export default function Home() {
 
       {/* 전체 프로젝트 */}
       <section className="wrap pb-20 pt-10 md:pb-28 md:pt-14">
-        <div className="card-grid grid grid-cols-2 gap-x-2.5 gap-y-7 sm:grid-cols-3 md:gap-y-9 lg:grid-cols-4">
+        <div className="card-grid grid grid-cols-1 gap-x-2.5 gap-y-8 sm:grid-cols-2 md:gap-y-10 lg:grid-cols-3">
           {projects.map((project) => (
             <div key={project.slug} className="reveal">
-              <ProjectCard project={project} compact />
+              <ProjectCard project={project} />
             </div>
           ))}
         </div>

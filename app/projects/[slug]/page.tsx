@@ -59,7 +59,7 @@ export default async function ProjectPage({ params }: Props) {
             <Link href="/projects" className="hover:text-ink">
               Projects
             </Link>{" "}
-            / {project.category} / {String(index + 1).padStart(2, "0")}
+            / {String(index + 1).padStart(2, "0")}
           </p>
           <h1 className="rise mt-8 text-[32px] font-semibold leading-[1.1] tracking-[-0.03em] [animation-delay:80ms] md:mt-12 md:text-[48px]">
             {project.name}

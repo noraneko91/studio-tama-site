@@ -18,13 +18,13 @@ export const press: PressItem[] = [
     project: "verish-anguk",
   },
   {
-    publication: "INTERNI (인테르니)",
+    publication: "INTERNI",
     kind: "Magazine",
     issue: "2025.12",
     project: "verish-anguk",
   },
   {
-    publication: "Monthly Design (월간 디자인)",
+    publication: "Monthly Design",
     kind: "Magazine",
     issue: "2025.12",
     project: "verish-anguk",

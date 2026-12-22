@@ -29,7 +29,7 @@ export function ArrowButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      aria-label={direction < 0 ? "이전 사진" : "다음 사진"}
+      aria-label={direction < 0 ? "Previous photo" : "Next photo"}
       className="group inline-flex h-11 w-11 items-center justify-center text-[24px] leading-none text-ink/70 transition-colors hover:text-ink disabled:pointer-events-none disabled:text-line"
     >
       <span

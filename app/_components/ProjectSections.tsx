@@ -182,7 +182,7 @@ function Slider({
             onClick={(event) =>
               onOpen(i, event.currentTarget.getBoundingClientRect())
             }
-            aria-label={`사진 크게 보기 ${i + 1}`}
+            aria-label={`View photo ${i + 1}`}
             className="group relative h-[35svh] shrink-0 snap-start overflow-hidden rounded-soft bg-tint md:h-[43svh] md:max-h-[500px]"
             style={{ aspectRatio: `${image.width} / ${image.height}` }}
           >
@@ -394,7 +394,7 @@ function Lightbox({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="사진 크게 보기"
+      aria-label="Photo viewer"
       className="fixed inset-0 z-[70] text-[15px]"
       onClick={close}
       onTouchStart={(event) => (touchX.current = event.touches[0].clientX)}

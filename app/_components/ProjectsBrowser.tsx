@@ -4,84 +4,31 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import {
-  categories,
-  type Project,
-  projects,
-  projectYear,
-} from "@/data/projects";
+import { type Project, projects, projectYear } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 
-// 주소의 ?category=retail, ?view=index 값을 브라우저에서 읽어 목록을 보여줍니다.
+// 주소의 ?view=index 값을 브라우저에서 읽어 목록을 보여줍니다.
 // (GitHub Pages처럼 서버가 없는 곳에서도 동작하게 하려고 브라우저에서 처리해요)
 export default function ProjectsBrowser() {
   const params = useSearchParams();
-  return (
-    <ProjectsView
-      category={params.get("category") ?? undefined}
-      view={params.get("view") ?? undefined}
-    />
-  );
+  return <ProjectsView view={params.get("view") ?? undefined} />;
 }
 
-// 분류와 보기 방식을 함께 담은 주소를 만들어요. 예) /projects?category=retail&view=index
-function filterHref(category?: string, view?: string) {
-  const params = new URLSearchParams();
-  if (category) params.set("category", category);
-  if (view) params.set("view", view);
-  const query = params.toString();
-  return query ? `/projects?${query}` : "/projects";
-}
-
-export function ProjectsView({
-  category,
-  view,
-}: {
-  category?: string;
-  view?: string;
-}) {
-  const active = categories.find((item) => item.slug === category);
+export function ProjectsView({ view }: { view?: string }) {
   const indexView = view === "index" ? "index" : undefined;
-  const list = projects.filter(
-    (project) => !active || project.category === active.label,
-  );
-
-  const tabs = [
-    { label: "All", slug: undefined, count: projects.length },
-    ...categories.map((item) => ({
-      label: item.label,
-      slug: item.slug,
-      count: projects.filter((p) => p.category === item.label).length,
-    })),
-  ];
+  const list = projects;
 
   return (
     <>
-      <div className="rise mb-8 flex items-baseline justify-between gap-6 py-3 text-[15px] [animation-delay:150ms]">
-        <nav className="flex gap-5">
-          {tabs.map((tab) => {
-            const current = tab.slug === active?.slug;
-            return (
-              <Link
-                key={tab.label}
-                href={filterHref(tab.slug, indexView)}
-                scroll={false}
-                className={current ? "text-ink" : "text-mute hover:text-ink"}
-              >
-                {tab.label}
-                <span className="ml-1 tabular-nums text-mute">({tab.count})</span>
-              </Link>
-            );
-          })}
-        </nav>
+      <div className="rise mb-8 flex justify-end text-[15px] [animation-delay:150ms]">
         <nav className="flex gap-4">
           {[
-            { label: "Grid", value: undefined },
-            { label: "Index", value: "index" },
+            { label: "Grid", href: "/projects", value: undefined },
+            { label: "Index", href: "/projects?view=index", value: "index" },
           ].map((option) => (
             <Link
               key={option.label}
-              href={filterHref(active?.slug, option.value)}
+              href={option.href}
               scroll={false}
               className={
                 indexView === option.value
@@ -98,13 +45,10 @@ export function ProjectsView({
       {indexView ? (
         <ProjectIndex list={list} />
       ) : (
-        <div className="card-grid grid grid-cols-2 gap-x-2.5 gap-y-7 sm:grid-cols-3 md:gap-y-9 lg:grid-cols-4 2xl:grid-cols-5">
+        <div className="card-grid grid grid-cols-1 gap-x-2.5 gap-y-8 sm:grid-cols-2 md:gap-y-10 lg:grid-cols-3">
           {list.map((project) => (
             <div key={project.slug} className="reveal">
-              <ProjectCard
-                project={project}
-                compact
-              />
+              <ProjectCard project={project} />
             </div>
           ))}
         </div>

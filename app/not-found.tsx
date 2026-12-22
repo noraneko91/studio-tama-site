@@ -11,7 +11,7 @@ export default function NotFound() {
         Page not found.
       </h1>
       <p className="mt-3 text-[16px] text-mute">
-        찾으시는 페이지가 없거나 주소가 바뀌었어요.
+        The page you are looking for does not exist or has moved.
       </p>
       <ArrowLink href="/" back className="mt-10">
         Back to home
